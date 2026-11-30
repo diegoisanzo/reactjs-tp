@@ -9,7 +9,7 @@ import {
 import { FormularioProducto } from "../FormularioProducto/FormularioProducto";
 import {formatearMonto} from "../../utils/formatearMonto";
 
-export const Gestion = () => {
+export function Gestion() {
     const [productos, setProductos] = useState([]);
     const estadoInicialForm = {
         nombre: "",
@@ -175,4 +175,4 @@ export const Gestion = () => {
             </ul>
         </div>
     );
-};
+}

@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {CartContext} from "./CartContext";
 
-export const CartProvider = ({ children }) => {
+export function CartProvider({ children }) {
     const byItemProductId = (productId) => {
         return (item) => item.id === productId;
     }
@@ -68,4 +68,4 @@ export const CartProvider = ({ children }) => {
             {children}
         </CartContext.Provider>
     );
-};
+}

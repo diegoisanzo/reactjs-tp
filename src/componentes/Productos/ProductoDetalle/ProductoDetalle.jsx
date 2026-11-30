@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { readProductoPorId } from '../../../services/productoServices';
 import { formatearMonto } from '../../../utils/formatearMonto';
 
-export const ProductoDetalle = () => {
+export function ProductoDetalle() {
     const { id } = useParams();
     const [producto, setProducto] = useState(null);
     const [cargando, setCargando] = useState(true);
@@ -46,4 +46,4 @@ export const ProductoDetalle = () => {
             <Link to="/">Inicio</Link>
         </div>
     );
-};
+}

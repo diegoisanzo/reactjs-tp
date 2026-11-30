@@ -13,7 +13,7 @@ const ESTADO_INICIAL_FORM = {
     porcentaje: '',
 };
 
-export const GestionCupones = () => {
+export function GestionCupones() {
     const [cupones, setCupones] = useState([]);
     const [datosForm, setDatosForm] = useState(ESTADO_INICIAL_FORM);
     const [cuponAEditar, setCuponAEditar] = useState(null);
@@ -135,4 +135,4 @@ export const GestionCupones = () => {
             </ul>
         </div>
     );
-};
+}

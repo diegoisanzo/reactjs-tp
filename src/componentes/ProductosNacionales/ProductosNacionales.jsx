@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { readProductos } from '../../services/productoServices';
 import { formatearMonto } from '../../utils/formatearMonto';
 
-export const ProductosNacionales = () => {
+export function ProductosNacionales() {
     const [productos, setProductos] = useState([]);
 
     useEffect(() => {
@@ -41,4 +41,4 @@ export const ProductosNacionales = () => {
             </div>
         </div>
     );
-};
+}
