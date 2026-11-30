@@ -1,4 +1,4 @@
-export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, modoEdicion, loading }) {
+export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, inputImagenRef, modoEdicion, loading }) {
     const formStyle = {
         display: 'flex',
         flexDirection: 'column',
@@ -53,9 +53,9 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
             <div>
                 <label>Imagen:</label>
                 <input type="file"
+                       ref={inputImagenRef}
                        placeholder="https://..."
                        name="file"
-                       value={datosForm.urlImagen}
                        onChange={manejarCambioImagen}
                        />
                 {modoEdicion &&

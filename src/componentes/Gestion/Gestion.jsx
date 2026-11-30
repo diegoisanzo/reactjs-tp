@@ -1,25 +1,25 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {
     readProductos,
     crearProducto,
     actualizarProducto,
     eliminarProducto
 } from "../../services/productoServices";
-//import {FormularioContainer} from "../FormularioContainer/FormularioContainer.jsx";
 import { FormularioProducto } from "../FormularioProducto/FormularioProducto";
 import {formatearMonto} from "../../utils/formatearMonto";
 
+const ESTADO_INICIAL_FORM = {
+    nombre: "",
+    categoria: "",
+    precio: 0,
+    stock: 0,
+    imagen: ""
+};
+
 export function Gestion() {
     const [productos, setProductos] = useState([]);
-    const estadoInicialForm = {
-        nombre: "",
-        categoria: "",
-        precio: 0,
-        stock: 0,
-        imagen: ""
-    };
 
-    const [datosForm, setDatosForm] = useState(estadoInicialForm); //// by diego
+    const [datosForm, setDatosForm] = useState(ESTADO_INICIAL_FORM); //// by diego
 
     const manejarCambio = (e) => {
         const {name, value} = e.target;
@@ -31,6 +31,7 @@ export function Gestion() {
 
     // 1. Nuevo estado para el archivo de imagen
     const [imagenFile, setImagenFile] = useState(null);
+    const inputImagenRef = useRef(null);
 
     // 2. Nueva función para manejar el cambio del input de tipo "file"
     const manejarCambioImagen = (evento) => {
@@ -41,6 +42,11 @@ export function Gestion() {
     const [productoAEditar, setProductoAEditar] = useState(null);
     const cancelarEdicion = () => {
         setProductoAEditar(null);
+        setDatosForm(ESTADO_INICIAL_FORM);
+        setImagenFile(null);
+        if (inputImagenRef.current) {
+            inputImagenRef.current.value = "";
+        }
     };
 
     useEffect(() => {
@@ -57,6 +63,9 @@ export function Gestion() {
         if (confirmacion) {
             await eliminarProducto(id); // Actualizamos el estado local para reflejar el cambio en la UI inmediatamente.
             setProductos(productos.filter(prod => prod.id !== id));
+            if (productoAEditar?.id === id) {
+                cancelarEdicion();
+            }
             alert("Producto eliminado.");
         }
     };
@@ -134,7 +143,7 @@ export function Gestion() {
                 setProductos([...productos, productoCreado]);
                 alert("Producto guardado con éxito.");
             }
-            // ... (reseteo de formulario) ...
+            cancelarEdicion();
         } catch (error) {
             console.error("Error:", error);
         }
@@ -142,18 +151,22 @@ export function Gestion() {
 
 
 
-    useEffect(() => {
-        if (productoAEditar) {
-            setDatosForm(productoAEditar);
-        } else {
-            setDatosForm(estadoInicialForm);
-        }
-    }, [productoAEditar]);
-
-
     const [loading, setLoading] = useState(false);
 
-    const handleEdit = (prod) => setProductoAEditar(prod);
+    const handleEdit = (prod) => {
+        setProductoAEditar(prod);
+        setDatosForm({
+            nombre: prod.nombre ?? "",
+            categoria: prod.categoria ?? "",
+            precio: prod.precio ?? 0,
+            stock: prod.stock ?? 0,
+            imagen: prod.imagen ?? ""
+        });
+        setImagenFile(null);
+        if (inputImagenRef.current) {
+            inputImagenRef.current.value = "";
+        }
+    };
 
 
      //// by diego
@@ -165,6 +178,7 @@ export function Gestion() {
                                 manejarCambio={manejarCambio}
                                 manejarEnvio={manejarEnvio}
                                 manejarCambioImagen={manejarCambioImagen}
+                                inputImagenRef={inputImagenRef}
                                 modoEdicion={productoAEditar != null}
                                 loading={loading}
             />
