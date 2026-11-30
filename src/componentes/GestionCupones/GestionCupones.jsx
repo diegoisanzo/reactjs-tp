@@ -62,9 +62,17 @@ export function GestionCupones() {
     const manejarEnvio = async (evento) => {
         evento.preventDefault();
 
+        const codigo = datosForm.codigo.trim();
+        const porcentaje = Number(datosForm.porcentaje);
+
+        if (codigo === '' || Number.isNaN(porcentaje) || porcentaje < 1 || porcentaje > 99) {
+            alert('Por favor, ingrese un código y un porcentaje de descuento entre 1 y 99.');
+            return;
+        }
+
         const cuponFinal = {
-            codigo: datosForm.codigo.trim(),
-            porcentaje: Number(datosForm.porcentaje),
+            codigo,
+            porcentaje,
         };
 
         try {

@@ -36,8 +36,8 @@ export function FormularioCupon({
                     id="cupon-porcentaje"
                     type="number"
                     min="1"
-                    max="100"
-                    step="any"
+                    max="99"
+                    step="1"
                     placeholder="Ej: 10"
                     name="porcentaje"
                     value={datosForm.porcentaje}

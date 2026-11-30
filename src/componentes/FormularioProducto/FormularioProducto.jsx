@@ -29,6 +29,8 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                 <label>Precio:</label>
                 <input
                     type="number"
+                    min="0.01"
+                    step="any"
                     placeholder="Ej: 95"
                     name="precio" // Atributo clave
                     value={datosForm.precio}
@@ -38,6 +40,9 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
             <div>
                 <label>Stock:</label>
                 <input type="number"
+                       min="0"
+                       max="999999"
+                       step="1"
                        placeholder="Ej: 5"
                        name="stock"
                        value={datosForm.stock}

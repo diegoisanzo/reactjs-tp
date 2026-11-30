@@ -64,8 +64,11 @@ export function Gestion() {
     const manejarEnvio = async (evento) => {
         evento.preventDefault();
 
+        const precio = Number(datosForm.precio);
+        const stock = Number(datosForm.stock);
+
         // TODO: más validaciones ?
-        if (datosForm.nombre.trim() === "" || datosForm.precio <= 0) {
+        if (datosForm.nombre.trim() === "" || Number.isNaN(precio) || precio <= 0) {
             alert("Por favor, complete todos los campos y asegúrese de que el precio sea mayor a cero.");
             return; // Detiene la ejecución de la función
         }
@@ -106,7 +109,13 @@ export function Gestion() {
             }
         }
 
-        const productoFinal = {...datosForm, imagen: urlImagen};
+        const productoFinal = {
+            ...datosForm,
+            nombre: datosForm.nombre.trim(),
+            precio,
+            stock: Number.isNaN(stock) ? 0 : stock,
+            imagen: urlImagen
+        };
 
         try {
             if (productoAEditar) {
