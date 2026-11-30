@@ -71,36 +71,39 @@ export const Gestion = () => {
         }
 
 
-        let urlImagen = datosForm.urlImagen;
-        // Validamos que el usuario haya seleccionado una imagen
-        if (!imagenFile) {
+        let urlImagen = datosForm.imagen;
+        // Validamos que el usuario haya seleccionado una imagen si el producto no tiene una
+        if (!imagenFile && !urlImagen) {
             alert("Por favor, selecciona una imagen para el producto.");
             return;
         }
-        // --- Lógica para subir la imagen a Imgbb ---
-        // TODO: MOVE TO .ENV FILE!
-        const apiKey = '3cc4fba47f48888d3eab564bf8444373'; // 🚨 ¡Reemplazá esto con tu clave!
-        const formData = new FormData();
-        formData.append('image', imagenFile);
-        try {
-            console.log("Subiendo imagen a Imgbb...");
-            setLoading(true);
-            const response = await
-                fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
-                    method: 'POST',
-                    body: formData,
-                });
-            const data = await response.json();
-            if (data.success) {
-                urlImagen = data.data.url; // Obtenemos la nueva URL
-            } else {
-                throw new Error('La subida de la imagen falló.');
+        if (imagenFile) {
+            // --- Lógica para subir la imagen a Imgbb ---
+            // TODO: MOVE TO .ENV FILE!
+            const apiKey = '3cc4fba47f48888d3eab564bf8444373'; // 🚨 ¡Reemplazá esto con tu clave!
+            const formData = new FormData();
+            formData.append('image', imagenFile);
+            try {
+                console.log("Subiendo imagen a Imgbb...");
+                setLoading(true);
+                const response = await
+                    fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+                        method: 'POST',
+                        body: formData,
+                    });
+                const data = await response.json();
+                if (data.success) {
+                    urlImagen = data.data.url; // Obtenemos la nueva URL
+                } else {
+                    throw new Error('La subida de la imagen falló.');
+                }
+            } catch (error) {
+                console.error("Error en el proceso de envío:", error);
+                alert("Hubo un error al subir la imagen. Por favor, intentá de nuevo.");
+                return;
+            } finally {
+                setLoading(false);
             }
-        } catch (error) {
-            console.error("Error en el proceso de envío:", error);
-            alert("Hubo un error al subir la imagen. Por favor, intentá de nuevo.");
-        } finally {
-            setLoading(false);
         }
 
         const productoFinal = {...datosForm, imagen: urlImagen};
