@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { db } from '../../firebase/config';
-import { addDoc, collection, deleteDoc, doc, getDocs, updateDoc } from 'firebase/firestore';
+import {
+    readCupones,
+    crearCupon,
+    actualizarCupon,
+    eliminarCupon,
+} from '../../services/cuponServices';
 import { FormularioCupon } from '../FormularioCupon/FormularioCupon';
 import { formatearPorcentaje } from '../../utils/formatearPorcentaje';
-
-const COLECCION_CUPONES = 'Cupones';
 
 const ESTADO_INICIAL_FORM = {
     codigo: '',
@@ -32,11 +34,8 @@ export const GestionCupones = () => {
     useEffect(() => {
         const fetchCupones = async () => {
             try {
-                const cuponesRef = collection(db, COLECCION_CUPONES);
-                const resp = await getDocs(cuponesRef);
-                setCupones(
-                    resp.docs.map((documento) => ({ ...documento.data(), id: documento.id }))
-                );
+                const datos = await readCupones();
+                setCupones(datos);
             } catch (error) {
                 console.error('Error al cargar cupones:', error);
             }
@@ -49,8 +48,7 @@ export const GestionCupones = () => {
         if (!confirmacion) return;
 
         try {
-            const docRef = doc(db, COLECCION_CUPONES, id);
-            await deleteDoc(docRef);
+            await eliminarCupon(id);
             setCupones((prev) => prev.filter((cupon) => cupon.id !== id));
             if (cuponAEditar?.id === id) {
                 cancelarEdicion();
@@ -71,17 +69,16 @@ export const GestionCupones = () => {
 
         try {
             if (cuponAEditar) {
-                const docRef = doc(db, COLECCION_CUPONES, cuponAEditar.id);
-                await updateDoc(docRef, cuponFinal);
+                const cuponActualizado = await actualizarCupon(cuponAEditar.id, cuponFinal);
                 setCupones((prev) =>
                     prev.map((cupon) =>
-                        cupon.id === cuponAEditar.id ? { ...cuponFinal, id: cuponAEditar.id } : cupon
+                        cupon.id === cuponAEditar.id ? cuponActualizado : cupon
                     )
                 );
                 alert('Cupón actualizado con éxito.');
             } else {
-                const docRef = await addDoc(collection(db, COLECCION_CUPONES), cuponFinal);
-                setCupones((prev) => [...prev, { ...cuponFinal, id: docRef.id }]);
+                const cuponCreado = await crearCupon(cuponFinal);
+                setCupones((prev) => [...prev, cuponCreado]);
                 alert('Cupón guardado con éxito.');
             }
             cancelarEdicion();
