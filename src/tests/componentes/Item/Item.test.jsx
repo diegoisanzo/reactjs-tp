@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 import {cleanup, fireEvent, render, screen} from '@testing-library/react';
-import { Item } from "../../../componentes/Item/Item.jsx";
+import { Item } from "../../../componentes/Item/Item";
 import {MemoryRouter} from "react-router-dom";
-import {CartProvider} from "../../../context/CartProvider.jsx";
+import {CartProvider} from "../../../context/CartProvider";
 
 // Mocking the useCart hook
 const mockAddToCart = vi.fn();
 const mockGetCantidadActual = vi.fn();
-vi.mock('../../../context/useCart.js', () => ({
+vi.mock('../../../context/useCart', () => ({
     useCart: () => ({
         addToCart: mockAddToCart,
         getCantidadActual: mockGetCantidadActual

@@ -1,16 +1,16 @@
-import {Layout} from "./componentes/Layout/Layout.jsx";
-import {ItemListContainer} from "./componentes/ItemListContainer/ItemListContainer.jsx";
+import {Layout} from "./componentes/Layout/Layout";
+import {ItemListContainer} from "./componentes/ItemListContainer/ItemListContainer";
 import './bootstrap.min.css';
 import './App.css'
 import {Route, Routes} from "react-router-dom";
-import { Productos } from "./componentes/Productos/Productos.jsx";
-import { ProductoDetalle } from "./componentes/Productos/ProductoDetalle/ProductoDetalle.jsx";
-import { Inicio } from "./componentes/Inicio/Inicio.jsx";
-import { Cart } from "./componentes/Cart/Cart.jsx";
-import { Gestion } from "./componentes/Gestion/Gestion.jsx";
-import { GestionCupones } from "./componentes/GestionCupones/GestionCupones.jsx";
-import { NoEncontrado } from "./componentes/NoEncontrado/NoEncontrado.jsx";
-import { Nosotros } from "./componentes/Nosotros/Nosotros.jsx";
+import { Productos } from "./componentes/Productos/Productos";
+import { ProductoDetalle } from "./componentes/Productos/ProductoDetalle/ProductoDetalle";
+import { Inicio } from "./componentes/Inicio/Inicio";
+import { Cart } from "./componentes/Cart/Cart";
+import { Gestion } from "./componentes/Gestion/Gestion";
+import { GestionCupones } from "./componentes/GestionCupones/GestionCupones";
+import { NoEncontrado } from "./componentes/NoEncontrado/NoEncontrado";
+import { Nosotros } from "./componentes/Nosotros/Nosotros";
 
 // TODOS:
 // TODO: Clase 10, hacer un crud de cupones de descuento

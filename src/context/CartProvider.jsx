@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {CartContext} from "./CartContext.jsx";
+import {CartContext} from "./CartContext";
 
 export const CartProvider = ({ children }) => {
     const byItemProductId = (productId) => {

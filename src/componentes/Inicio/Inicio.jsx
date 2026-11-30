@@ -1,5 +1,5 @@
 // import Productos from "../Productos/Productos.jsx";
-import { ProductosNacionales } from "../ProductosNacionales/ProductosNacionales.jsx";
+import { ProductosNacionales } from "../ProductosNacionales/ProductosNacionales";
 
 export function Inicio() {
     return (<>

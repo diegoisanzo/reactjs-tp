@@ -1,6 +1,6 @@
-import {useCart} from "../../context/useCart.js";
+import {useCart} from "../../context/useCart";
 import {Link} from "react-router-dom";
-import {formatearMonto} from "../../utils/formatearMonto.js";
+import {formatearMonto} from "../../utils/formatearMonto";
 
 export const Cart = () => {
     // 2. Obtenemos el estado 'cart' y las funciones que necesitemos del contexto

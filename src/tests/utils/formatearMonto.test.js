@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {formatearMonto} from '../../utils/formatearMonto.js';
+import {formatearMonto} from '../../utils/formatearMonto';
 
 // Intl separa el signo $ del número con un espacio no separable (U+00A0), no con un espacio común
 const SPACE = ' ';

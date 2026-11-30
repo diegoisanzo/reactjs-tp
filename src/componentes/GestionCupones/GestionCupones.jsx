@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { db } from '../../firebase/config';
 import { addDoc, collection, deleteDoc, doc, getDocs, updateDoc } from 'firebase/firestore';
-import { FormularioCupon } from '../FormularioCupon/FormularioCupon.jsx';
-import { formatearPorcentaje } from '../../utils/formatearPorcentaje.js';
+import { FormularioCupon } from '../FormularioCupon/FormularioCupon';
+import { formatearPorcentaje } from '../../utils/formatearPorcentaje';
 
 const COLECCION_CUPONES = 'Cupones';
 

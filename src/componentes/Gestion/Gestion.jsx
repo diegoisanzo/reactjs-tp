@@ -2,8 +2,8 @@ import {useEffect, useState} from 'react';
 import {db} from '../../firebase/config';
 import {addDoc, collection, deleteDoc, doc, getDocs, updateDoc} from "firebase/firestore";
 //import {FormularioContainer} from "../FormularioContainer/FormularioContainer.jsx";
-import { FormularioProducto } from "../FormularioProducto/FormularioProducto.jsx";
-import {formatearMonto} from "../../utils/formatearMonto.js";
+import { FormularioProducto } from "../FormularioProducto/FormularioProducto";
+import {formatearMonto} from "../../utils/formatearMonto";
 
 export const Gestion = () => {
     const [productos, setProductos] = useState([]);

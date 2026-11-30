@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { readProductoPorId } from '../../../services/productoServices.js';
-import { formatearMonto } from '../../../utils/formatearMonto.js';
+import { readProductoPorId } from '../../../services/productoServices';
+import { formatearMonto } from '../../../utils/formatearMonto';
 
 export const ProductoDetalle = () => {
     const { id } = useParams();

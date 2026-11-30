@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { readProductos } from '../../services/productoServices.js';
-import { formatearMonto } from '../../utils/formatearMonto.js';
+import { readProductos } from '../../services/productoServices';
+import { formatearMonto } from '../../utils/formatearMonto';
 
 export const ProductosNacionales = () => {
     const [productos, setProductos] = useState([]);

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import styles from './Nosotros.module.css';
-import { readEquipo } from '../../services/equipoServices.js';
+import { readEquipo } from '../../services/equipoServices';
 
 export function Nosotros() {
     const [nosotros, setNosotros] = useState([]);
