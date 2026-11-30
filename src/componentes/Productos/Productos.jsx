@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import styles from './Productos.module.css';
 import { Link } from 'react-router-dom';
 import { readProductos } from '../../services/productoServices';
 import { formatearMonto } from '../../utils/formatearMonto';
+import styles from './Productos.module.css';
 
 export function Productos({ mensaje }) {
     const [productos, setProductos] = useState([]);

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 import {cleanup, fireEvent, render, screen} from '@testing-library/react';
-import { Item } from "../../../componentes/Item/Item";
 import {MemoryRouter} from "react-router-dom";
+import { Item } from "../../../componentes/Item/Item";
 import {CartProvider} from "../../../context/CartProvider";
 
 // Mocking the useCart hook

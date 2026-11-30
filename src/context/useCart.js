@@ -1,5 +1,5 @@
-import {CartContext} from "./CartContext";
 import {useContext} from "react";
+import {CartContext} from "./CartContext";
 
 export const useCart = () => {
     const context = useContext(CartContext);

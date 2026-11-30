@@ -1,5 +1,5 @@
-import {useCart} from "../../context/useCart";
 import {Link} from "react-router-dom";
+import {useCart} from "../../context/useCart";
 import {formatearMonto} from "../../utils/formatearMonto";
 
 export function Cart() {

@@ -1,8 +1,8 @@
 import {useState} from 'react'
 import {Link} from "react-router-dom";
 import {useCart} from "../../context/useCart";
-import styles from './Item.module.css'
 import {formatearMonto} from "../../utils/formatearMonto";
+import styles from './Item.module.css'
 
 function Favorito({esFavorito, onclick}) {
     return <span className="badge" onClick={onclick}
