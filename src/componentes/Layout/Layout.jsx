@@ -2,7 +2,7 @@ import { Header } from '../Header/Header';
 import { Footer } from '../Footer/Footer';
 import {Outlet} from "react-router-dom";
 
-export function Layout({ children }) {
+export function Layout() {
     return (
         <div className="container">
             <Header/>
