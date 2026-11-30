@@ -1,17 +1,15 @@
-import {collection, getDocs, doc, setDoc, getDoc} from "firebase/firestore";
-import {db} from "../firebase/config";
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, updateDoc } from 'firebase/firestore';
+import { db } from '../firebase/config';
 
-const COLECCION_PRODUCTOS = "Productos nacionales";
+const COLECCION_PRODUCTOS = 'Productos nacionales';
 const productosDB = collection(db, COLECCION_PRODUCTOS);
 
-// Read - Obtener todos los documentos de nuestra colección productos
-export const readProductos = () => {
-    return getDocs(productosDB).then((resp) => {
-        return resp.docs.map((documento) => ({
-            ...documento.data(),
-            id: documento.id
-        }));
-    });
+export const readProductos = async () => {
+    const resp = await getDocs(productosDB);
+    return resp.docs.map((documento) => ({
+        ...documento.data(),
+        id: documento.id,
+    }));
 };
 
 export const readProductoPorId = async (id) => {
@@ -22,22 +20,28 @@ export const readProductoPorId = async (id) => {
     }
     return {
         ...snapshot.data(),
-        id: snapshot.id
+        id: snapshot.id,
     };
 };
 
-
 export const crearProducto = async (producto) => {
-    const {id, ...datosProducto} = producto;
-    const idLimpio = id.trim();
-    const docRef = doc(db, COLECCION_PRODUCTOS, idLimpio);
-    const documentoExistente = await getDoc(docRef);
+    const docRef = await addDoc(productosDB, producto);
+    return {
+        ...producto,
+        id: docRef.id,
+    };
+};
 
-    if (documentoExistente.exists()) {
-        return null;
-    }
+export const actualizarProducto = async (id, datosActualizados) => {
+    const docRef = doc(db, COLECCION_PRODUCTOS, id);
+    await updateDoc(docRef, datosActualizados);
+    return {
+        ...datosActualizados,
+        id,
+    };
+};
 
-    await setDoc(docRef, datosProducto);
-    return {...datosProducto, id: idLimpio};
-
+export const eliminarProducto = async (id) => {
+    const docRef = doc(db, COLECCION_PRODUCTOS, id);
+    await deleteDoc(docRef);
 };
