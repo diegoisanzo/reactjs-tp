@@ -69,9 +69,13 @@ export function Gestion() {
         const stock = Number(datosForm.stock);
 
         // TODO: más validaciones ?
-        if (nombre.length < 3 || Number.isNaN(precio) || precio <= 0) {
-            alert("Por favor, ingrese un nombre de al menos 3 caracteres y un precio mayor a cero.");
-            return; // Detiene la ejecución de la función
+        if (nombre.length < 3) {
+            alert("Por favor, ingrese un nombre de al menos 3 caracteres.");
+            return;
+        }
+        if (Number.isNaN(precio) || precio <= 0) {
+            alert("Por favor, asegúrese de que el precio sea mayor a cero.");
+            return;
         }
 
 
