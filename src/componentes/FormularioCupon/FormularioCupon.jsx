@@ -23,6 +23,7 @@ export function FormularioCupon({
                 <input
                     id="cupon-codigo"
                     type="text"
+                    minLength={3}
                     placeholder="Ej: DESC10"
                     name="codigo"
                     value={datosForm.codigo}

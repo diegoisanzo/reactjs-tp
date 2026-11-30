@@ -65,8 +65,8 @@ export function GestionCupones() {
         const codigo = datosForm.codigo.trim();
         const porcentaje = Number(datosForm.porcentaje);
 
-        if (codigo === '' || Number.isNaN(porcentaje) || porcentaje < 1 || porcentaje > 99) {
-            alert('Por favor, ingrese un código y un porcentaje de descuento entre 1 y 99.');
+        if (codigo.length < 3 || Number.isNaN(porcentaje) || porcentaje < 1 || porcentaje > 99) {
+            alert('Por favor, ingrese un código de al menos 3 caracteres y un porcentaje de descuento entre 1 y 99.');
             return;
         }
 
