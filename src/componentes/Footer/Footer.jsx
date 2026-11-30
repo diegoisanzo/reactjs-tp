@@ -5,7 +5,15 @@ export function Footer() {
 
     return (
         <footer className={`${styles.footer} container`}>
-            <p className="lead">&copy; {currentYear} -  Mi Applicaci&oacute;n React</p>
+            <p className="lead">
+                Powered by ReactJS.
+                <br />
+                Curso Talento Tech 2026.
+                <br />
+                Diego Sanzo
+                <br />
+                &copy; {currentYear}
+            </p>
         </footer>
     );
 }
