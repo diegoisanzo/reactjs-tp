@@ -9,17 +9,27 @@ export const CartProvider = ({ children }) => {
     const [cart, setCart] = useState([]);
 
     const addToCart = (product, quantity) => {
+        if (quantity <= 0) return false;
+
         const itemInCart = cart.find(byItemProductId(product.id));
+        const cantidadActual = itemInCart ? itemInCart.quantity : 0;
+
+        if (cantidadActual + quantity > product.stock) {
+            return false;
+        }
+
         if (itemInCart) {
             const updatedCart = cart.map(item =>
                 item.id === product.id
-                    ? { ...item, quantity: item.quantity + quantity }
+                    ? { ...item, quantity: cantidadActual + quantity }
                     : item
             );
             setCart(updatedCart);
         } else {
             setCart(prevCart => [...prevCart, { ...product, quantity }]);
         }
+
+        return true;
     };
 
     const clearCart = () => setCart([]);

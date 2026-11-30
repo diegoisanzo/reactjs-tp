@@ -19,21 +19,28 @@ export function Item({id, nombre, precio, stock, imagen}) {
 
     // Lógica del Carrito
     const { addToCart, getCantidadActual } = useCart(); // Traemos la función del contexto
+    const cantidadActual = getCantidadActual(id) ?? 0;
+    const stockDisponible = stock - cantidadActual;
+
     const manejarAgregarAlCarrito = () => {
         if (cantidad > 0) {
             const unidadTexto = (cantidad === 1) ? 'unidad' : 'unidades';
 
             const producto = {id, nombre, precio, stock, imagen};
 
-            addToCart(producto, cantidad);
-            alert(`¡Agregaste ${cantidad} ${unidadTexto} de '${nombre}' al changuito!`)
+            if (addToCart(producto, cantidad)) {
+                alert(`¡Agregaste ${cantidad} ${unidadTexto} de '${nombre}' al changuito!`);
+                setCantidad(0);
+            } else {
+                alert(`No hay suficiente stock disponible de '${nombre}'.`);
+            }
         }
     };
 
     const [cantidad, setCantidad] = useState(0);
 
     const incrementar = () => {
-        if (cantidad < stock) {
+        if (cantidad < stockDisponible) {
             setCantidad(cantidad + 1);
         }
     };
@@ -43,8 +50,6 @@ export function Item({id, nombre, precio, stock, imagen}) {
             setCantidad(cantidad - 1);
         }
     };
-
-    const cantidadActual = getCantidadActual(id);
 
         return (
             <div className={styles.item}>
@@ -58,10 +63,10 @@ export function Item({id, nombre, precio, stock, imagen}) {
             {/* Cuando le boton detecta un clic (onClick), se ejecuta la función */}
             <div className={`${styles.cantidad} container`}>
                 <button className="btn btn-primary" onClick={incrementar}>+1</button>
-                <p className="lead" style={{ margin: '0 10px' }}>{cantidadActual}</p>
+                <p className="lead" style={{ margin: '0 10px' }}>{cantidadActual} en 🛒</p>
                 <button className="btn btn-primary" onClick={decrementar}>-1</button>
             </div>
-            <button className="btn btn-primary" onClick={manejarAgregarAlCarrito}>Agregar al {cantidad} Carrito</button>
+            <button className="btn btn-primary" onClick={manejarAgregarAlCarrito}>Agregar {cantidad} al Carrito</button>
         </div>
     );
 }

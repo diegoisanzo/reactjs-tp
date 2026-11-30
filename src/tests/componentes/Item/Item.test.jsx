@@ -59,7 +59,7 @@ describe('Item', () => {
         const incrementButton = screen.getByText('+1');
         fireEvent.click(incrementButton);
 
-        expect(screen.getByText('Agregar al 1 Carrito')).toBeDefined();
+        expect(screen.getByText('Agregar 1 al Carrito')).toBeDefined();
     });
 
     it('should toggle favorite status when clicked', () => {
