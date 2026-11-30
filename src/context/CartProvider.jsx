@@ -8,17 +8,21 @@ export function CartProvider({ children }) {
 
     const [cart, setCart] = useState([]);
 
+    const getCantidadActual = (productId) => {
+        const item = cart.find(byItemProductId(productId));
+        return item ? item.quantity : 0;
+    };
+
     const addToCart = (product, quantity) => {
         if (quantity <= 0) return false;
 
-        const itemInCart = cart.find(byItemProductId(product.id));
-        const cantidadActual = itemInCart ? itemInCart.quantity : 0;
+        const cantidadActual = getCantidadActual(product.id);
 
         if (cantidadActual + quantity > product.stock) {
             return false;
         }
 
-        if (itemInCart) {
+        if (cantidadActual > 0) {
             const updatedCart = cart.map(item =>
                 item.id === product.id
                     ? { ...item, quantity: cantidadActual + quantity }
@@ -33,11 +37,6 @@ export function CartProvider({ children }) {
     };
 
     const clearCart = () => setCart([]);
-
-    const getCantidadActual = (productId) => {
-        const item = cart.find(byItemProductId(productId));
-        return item ? item.quantity : 0;
-    };
 
     const removeItem = (productId) => {
         const updatedCart = cart.filter(item => item.id !== productId);
