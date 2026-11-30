@@ -1,6 +1,10 @@
 import {useEffect, useState} from 'react';
-import {db} from '../../firebase/config';
-import {addDoc, collection, deleteDoc, doc, getDocs, updateDoc} from "firebase/firestore";
+import {
+    readProductos,
+    crearProducto,
+    actualizarProducto,
+    eliminarProducto
+} from "../../services/productoServices";
 //import {FormularioContainer} from "../FormularioContainer/FormularioContainer.jsx";
 import { FormularioProducto } from "../FormularioProducto/FormularioProducto";
 import {formatearMonto} from "../../utils/formatearMonto";
@@ -41,22 +45,17 @@ export const Gestion = () => {
 
     useEffect(() => {
         const fetchProductos = async () => {
-            const productosRef = collection(db, "Productos nacionales");
-            // Ajustar "productos" al nombre de tu colección
-            const resp = await getDocs(productosRef);
-            setProductos(
-                resp.docs.map((doc) => ({...doc.data(), id: doc.id}))
-            );
+            const datos = await readProductos();
+            setProductos(datos);
         };
         fetchProductos();
-    }, [productos]);
+    }, []);
 
 
     const handleDelete = async (id) => {
         const confirmacion = window.confirm("¿Está seguro de que desea eliminar este producto?");
         if (confirmacion) {
-            const docRef = doc(db, "Productos nacionales", id);
-            await deleteDoc(docRef); // Actualizamos el estado local para reflejar el cambio en la UI inmediatamente.
+            await eliminarProducto(id); // Actualizamos el estado local para reflejar el cambio en la UI inmediatamente.
             setProductos(productos.filter(prod => prod.id !== id));
             alert("Producto eliminado.");
         }
@@ -108,15 +107,14 @@ export const Gestion = () => {
 
         try {
             if (productoAEditar) {
-                const docRef = doc(db, "Productos nacionales",
-                    productoAEditar.id);
                 // update
-                await updateDoc(docRef, productoFinal);
+                const productoActualizado = await actualizarProducto(productoAEditar.id, productoFinal);
+                setProductos(productos.map(prod => prod.id === productoAEditar.id ? productoActualizado : prod));
                 alert("Producto actualizado con éxito.");
             } else {
                 // create
-                await addDoc(collection(db, "Productos nacionales"),
-                    productoFinal);
+                const productoCreado = await crearProducto(productoFinal);
+                setProductos([...productos, productoCreado]);
                 alert("Producto guardado con éxito.");
             }
             // ... (reseteo de formulario) ...
