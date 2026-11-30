@@ -19,10 +19,12 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                 <label>Nombre del Producto:</label>
                 <input
                     type="text"
+                    minLength={3}
                     placeholder="Ej: Teclado Mecánico"
                     name="nombre" // Atributo clave para identificar el input
                     value={datosForm.nombre}
                     onChange={manejarCambio}
+                    required
                 />
             </div>
             <div>
