@@ -117,8 +117,8 @@ export function App() {
                   <Route path="/carrito" element={<Cart />} />
                   <Route path="/nosotros" element={<Nosotros />} />
 
-                  <Route path="/gestion" element={<Gestion />} />
-                  <Route path="/gestion-cupones" element={<GestionCupones />} />
+                  <Route path="/admin/productos" element={<Gestion />} />
+                  <Route path="/admin/cupones" element={<GestionCupones />} />
 
                   <Route path="*" element={<NoEncontrado />} />
               </Route>
