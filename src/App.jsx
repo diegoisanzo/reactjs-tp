@@ -11,6 +11,9 @@ import {NoEncontrado} from "./componentes/NoEncontrado/NoEncontrado";
 import {Nosotros} from "./componentes/Nosotros/Nosotros";
 import {ProductoDetalle} from "./componentes/Productos/ProductoDetalle/ProductoDetalle";
 import {Productos} from "./componentes/Productos/Productos";
+import Login from "./componentes/Login/Login.jsx";
+import {Registro} from "./componentes/Registro/Registro.jsx";
+import ProtectedRoute from "./componentes/ProtectedRoute/ProtectedRoute.jsx";
 
 /* TODOS (sugerencias de Jorge):
 - Mejorar el abm/crud viendo de usar column-span
@@ -31,9 +34,19 @@ export function App() {
                   <Route path="/carrito" element={<Cart />} />
                   <Route path="/nosotros" element={<Nosotros />} />
 
-                  <Route path="/admin/productos" element={<Gestion />} />
-                  <Route path="/admin/cupones" element={<GestionCupones />} />
+                  <Route path="/admin/productos" element={
+                     <ProtectedRoute rolesPermitidos={['admin']}>
+                          <Gestion />
+                      </ProtectedRoute>
+                  } />
+                  <Route path="/admin/cupones" element={
+                       <ProtectedRoute rolesPermitidos={['admin']}>
+                          <GestionCupones />
+                      </ProtectedRoute>
+                  } />
 
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/registro" element={<Registro />} />
                   <Route path="*" element={<NoEncontrado />} />
               </Route>
           </Routes>
