@@ -38,7 +38,6 @@ export function Gestion() {
         setImagenFile(evento.target.files[0]);
     };
 
-    // TODO: esto está Ok ?
     const [productoAEditar, setProductoAEditar] = useState(null);
     const cancelarEdicion = () => {
         setProductoAEditar(null);
@@ -145,6 +144,8 @@ export function Gestion() {
             }
             cancelarEdicion();
         } catch (error) {
+            const operacion = productoAEditar ? "edición" : "creación";
+            alert("Error al intentar persistir la " + operacion + " del producto.");
             console.error("Error:", error);
         }
     };
