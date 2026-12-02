@@ -1,15 +1,16 @@
 import {useState} from 'react';
-import {getAuth, signInWithEmailAndPassword} from "firebase/auth";
 import {Link, useNavigate} from 'react-router-dom';
+import {useAuth} from "../../context/AuthContext.jsx";
 
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
+    const {login} = useAuth();
+
     const handleLogin = (e) => {
         e.preventDefault();
-        const auth = getAuth();
-        signInWithEmailAndPassword(auth, email, password)
+        login(email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
                 console.log("Usuario logueado:", user);
