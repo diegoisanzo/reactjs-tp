@@ -1,7 +1,7 @@
 import {Link} from "react-router-dom";
 import {useCart} from "../../context/useCart";
 import styles from './Header.module.css'
-import {useAuth} from "../../context/AuthContext.jsx";
+import {useAuth} from "../../context/useAuth";
 
 export function Header() {
 
