@@ -12,8 +12,9 @@ export function Productos({ mensaje }) {
     useEffect(() => {
         const obtenerDestacados = async () => {
             try {
-                const datos = await readProductos();
-                setProductos(datos.filter((item) => item.destacado));
+                const productos = await readProductos();
+                const productosDestacados = productos.filter((producto) => producto.destacado);
+                setProductos(productosDestacados);
             } catch (err) {
                 setError(err.message);
             } finally {
@@ -38,7 +39,7 @@ export function Productos({ mensaje }) {
                         <div className={styles.producto}>
                             <h2>{producto.nombre}</h2>
                             <img src={producto.imagen} alt={producto.nombre} width="150"/>
-                            <p>Precio: {formatearMonto(producto.precio)}</p>
+                            <p>Precio**: {formatearMonto(producto.precio)}</p>
                         </div>
                     </Link>
                 ))}
