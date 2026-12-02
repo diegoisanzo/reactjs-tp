@@ -145,7 +145,7 @@ export function Gestion() {
             cancelarEdicion();
         } catch (error) {
             const operacion = productoAEditar ? "edición" : "creación";
-            alert("Error al intentar persistir la " + operacion + " del producto.");
+            alert(`Error al intentar persistir la ${operacion} del producto.`);
             console.error("Error:", error);
         }
     };
