@@ -11,9 +11,9 @@ import {NoEncontrado} from "./componentes/NoEncontrado/NoEncontrado";
 import {Nosotros} from "./componentes/Nosotros/Nosotros";
 import {ProductoDetalle} from "./componentes/Productos/ProductoDetalle/ProductoDetalle";
 import {Productos} from "./componentes/Productos/Productos";
-import Login from "./componentes/Login/Login.jsx";
+import {Login} from "./componentes/Login/Login.jsx";
 import {Registro} from "./componentes/Registro/Registro.jsx";
-import ProtectedRoute from "./componentes/ProtectedRoute/ProtectedRoute.jsx";
+import {ProtectedRoute} from "./componentes/ProtectedRoute/ProtectedRoute.jsx";
 
 /* TODOS (sugerencias de Jorge):
 - Mejorar el abm/crud viendo de usar column-span

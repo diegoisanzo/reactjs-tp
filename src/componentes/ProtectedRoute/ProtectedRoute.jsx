@@ -1,7 +1,7 @@
 import { useAuth } from '../../context/AuthContext';
 import { Navigate } from 'react-router-dom';
 
-const ProtectedRoute = ({ rolesPermitidos, children }) => {
+export function ProtectedRoute({ rolesPermitidos, children }) {
     const { user, loading } = useAuth();
     // Mientras se verifica el estado de autenticación, mostramos un mensaje de carga.src/componentes/ProtectedRoute/PotectedRoute.jsx
     // Esto es crucial para no redirigir al login prematuramente en una recarga de página.
@@ -15,5 +15,4 @@ const ProtectedRoute = ({ rolesPermitidos, children }) => {
 
     // Si hay un usuario, renderizamos el componente hijo que está siendoprotegido.
     return <>{children}</>;
-};
-export default ProtectedRoute;
+}

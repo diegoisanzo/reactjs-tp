@@ -19,7 +19,7 @@ export const useAuth = () => {
     return context;
 };
 // 2. Crear el proveedor del contexto
-export const AuthProvider = ({children}) => {
+export function AuthProvider({children}) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 // Función para registrar un nuevo usuario
@@ -73,4 +73,4 @@ export const AuthProvider = ({children}) => {
             {!loading && children}
         </AuthContext.Provider>
     );
-};
+}

@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {Link, useNavigate} from 'react-router-dom';
 import {useAuth} from "../../context/AuthContext.jsx";
 
-const Login = () => {
+export function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const navigate = useNavigate();
@@ -45,5 +45,4 @@ const Login = () => {
             <p>¿No tenés una cuenta? <Link to="/registro">Registrate aquí</Link></p>
         </div>
     );
-};
-export default Login;
+}
