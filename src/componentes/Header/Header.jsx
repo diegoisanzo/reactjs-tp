@@ -30,7 +30,7 @@ export function Header() {
                         </>
                         )}
                         <p>¡Hola, {user.email}!&nbsp;
-                        <button onClick={logout}>Cerrar Sesión</button>
+                        <button className="btn btn-primary" onClick={logout}>Cerrar Sesión</button>
                         </p>
                     </>
                 ) : (

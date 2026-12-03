@@ -78,7 +78,7 @@ export function Cart() {
                     <p>Cantidad: {item.quantity}</p>
                     <p>Precio unitario: {formatearMonto(item.precio)}</p>
                     <p>Subtotal: {formatearMonto(item.precio * item.quantity)}</p>
-                    <button type="button" onClick={() => removeItem(item.id)}>
+                    <button type="button" className="btn btn-primary" onClick={() => removeItem(item.id)}>
                         Eliminar ❌️
                     </button>
                 </div>
@@ -90,7 +90,7 @@ export function Cart() {
                         <p>
                             Cupón aplicado: <strong>{cupon.codigo}</strong> ({formatearPorcentaje(cupon.porcentaje)} de descuento)
                         </p>
-                        <button type="button" onClick={handleQuitarCupon}>
+                        <button type="button" className="btn btn-primary" onClick={handleQuitarCupon}>
                             Quitar cupón ❌️
                         </button>
                     </div>
@@ -105,7 +105,7 @@ export function Cart() {
                             onChange={(e) => setCodigoCupon(e.target.value)}
                             disabled={buscandoCupon}
                         />
-                        <button type="submit" disabled={buscandoCupon}>
+                        <button type="submit" className="btn btn-primary" disabled={buscandoCupon}>
                             {buscandoCupon ? "Validando..." : "Aplicar cupón"}
                         </button>
                         {errorCupon && <p>{errorCupon}</p>}
@@ -120,7 +120,7 @@ export function Cart() {
                 </>
             )}
             <h3>Total a pagar: {formatearMonto(getCartTotal())}</h3>
-            <button onClick={clearCart}>Vaciar Carrito</button>
+            <button className="btn btn-primary" onClick={clearCart}>Vaciar Carrito</button>
             <Link to="/"
                   onClick={() => {
                         toast.success("Gracias por comprar");

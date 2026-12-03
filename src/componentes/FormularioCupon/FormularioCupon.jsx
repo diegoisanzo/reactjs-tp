@@ -46,7 +46,7 @@ export function FormularioCupon({
                     required
                 />
             </div>
-            <button type="submit">
+            <button type="submit" className="btn btn-primary">
                 {modoEdicion ? 'Actualizar' : 'Guardar Nuevo'} Cupón
             </button>
         </form>

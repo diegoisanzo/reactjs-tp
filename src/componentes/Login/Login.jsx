@@ -45,7 +45,7 @@ export function Login() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />
-                <button type="submit">Ingresar</button>
+                <button type="submit" className="btn btn-primary">Ingresar</button>
             </form>
             <p>¿No tenés una cuenta? <Link to="/registro">Registrate aquí</Link></p>
         </div>

@@ -68,7 +68,7 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                     </div>
                 )}
             </div>
-            <button type="submit" disabled={laImagenSeEstaCargando}>
+            <button type="submit" className="btn btn-primary" disabled={laImagenSeEstaCargando}>
                 {   (laImagenSeEstaCargando) ?
                     <>La imagen se está cargando...por favor espere</> :
                     <>{modoEdicion ? 'Actualizar' : 'Guardar'} producto</>
