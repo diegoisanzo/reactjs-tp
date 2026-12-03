@@ -96,6 +96,7 @@ export function GestionCupones() {
             cancelarEdicion();
         } catch (error) {
             console.error('Error al guardar cupón:', error);
+            alert('Ocurrió un error al guardar el cupón. Intente nuevamente.');
         }
     };
 
