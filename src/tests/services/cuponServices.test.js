@@ -7,6 +7,7 @@ import {
 } from '../../services/FirestoreServiceUtils';
 import {
     actualizarCupon,
+    buscarCuponPorCodigo,
     crearCupon,
     eliminarCupon,
     readCupones,
@@ -62,5 +63,33 @@ describe('cuponServices', () => {
         await eliminarCupon('cup-2');
 
         expect(eliminarDocumento).toHaveBeenCalledWith('Cupones', 'cup-2');
+    });
+
+    it('should find a cupon by code ignoring case and whitespace', async () => {
+        const mockCupones = [
+            { id: '1', codigo: 'DESC10', porcentaje: 10 },
+            { id: '2', codigo: 'PROMO25', porcentaje: 25 },
+        ];
+        leerColeccion.mockResolvedValue(mockCupones);
+
+        const result = await buscarCuponPorCodigo('  desc10  ');
+
+        expect(leerColeccion).toHaveBeenCalledWith('Cupones');
+        expect(result).toEqual(mockCupones[0]);
+    });
+
+    it('should return null when cupon code does not exist', async () => {
+        leerColeccion.mockResolvedValue([{ id: '1', codigo: 'DESC10', porcentaje: 10 }]);
+
+        const result = await buscarCuponPorCodigo('INEXISTENTE');
+
+        expect(result).toBeNull();
+    });
+
+    it('should return null without querying when cupon code is empty', async () => {
+        const result = await buscarCuponPorCodigo('   ');
+
+        expect(leerColeccion).not.toHaveBeenCalled();
+        expect(result).toBeNull();
     });
 });

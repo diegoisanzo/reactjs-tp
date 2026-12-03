@@ -7,6 +7,7 @@ export function CartProvider({ children }) {
     }
 
     const [cart, setCart] = useState([]);
+    const [cupon, setCupon] = useState(null);
 
     const getCantidadActual = (productId) => {
         const item = cart.find(byItemProductId(productId));
@@ -36,11 +37,21 @@ export function CartProvider({ children }) {
         return true;
     };
 
-    const clearCart = () => setCart([]);
+    const aplicarCupon = (nuevoCupon) => setCupon(nuevoCupon);
+
+    const quitarCupon = () => setCupon(null);
+
+    const clearCart = () => {
+        setCart([]);
+        setCupon(null);
+    };
 
     const removeItem = (productId) => {
         const updatedCart = cart.filter(item => item.id !== productId);
         setCart(updatedCart);
+        if (updatedCart.length === 0) {
+            setCupon(null);
+        }
     };
 
     const isInCart = (productId) => {
@@ -49,18 +60,30 @@ export function CartProvider({ children }) {
 
     const getCartQuantity = () => cart.reduce((acc, item) => acc + item.quantity, 0);
 
-    const getCartTotal = () => cart.reduce((acc, item) => acc + item.precio * item.quantity, 0);
+    const getCartSubtotal = () => cart.reduce((acc, item) => acc + item.precio * item.quantity, 0);
+
+    const getCartDiscount = () => {
+        if (!cupon) return 0;
+        return getCartSubtotal() * (cupon.porcentaje / 100);
+    };
+
+    const getCartTotal = () => getCartSubtotal() - getCartDiscount();
 
     return (
         <CartContext.Provider value={
           {
               cart,
+              cupon,
               addToCart,
+              aplicarCupon,
+              quitarCupon,
               clearCart,
               getCantidadActual,
               removeItem,
               isInCart,
               getCartQuantity,
+              getCartSubtotal,
+              getCartDiscount,
               getCartTotal
           }
         }>

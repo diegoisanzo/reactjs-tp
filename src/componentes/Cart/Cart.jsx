@@ -1,10 +1,59 @@
+import {useState} from "react";
 import {Link} from "react-router-dom";
 import {useCart} from "../../context/useCart";
+import {buscarCuponPorCodigo} from "../../services/cuponServices";
 import {formatearMonto} from "../../utils/formatearMonto";
+import {formatearPorcentaje} from "../../utils/formatearPorcentaje";
 
 export function Cart() {
     // 2. Obtenemos el estado 'cart' y las funciones que necesitemos del contexto
-    const {cart, clearCart, getCartTotal, removeItem} = useCart();
+    const {
+        cart,
+        cupon,
+        aplicarCupon,
+        quitarCupon,
+        clearCart,
+        getCartSubtotal,
+        getCartDiscount,
+        getCartTotal,
+        removeItem,
+    } = useCart();
+
+    const [codigoCupon, setCodigoCupon] = useState("");
+    const [errorCupon, setErrorCupon] = useState(null);
+    const [buscandoCupon, setBuscandoCupon] = useState(false);
+
+    const handleAplicarCupon = async (e) => {
+        e.preventDefault();
+        setErrorCupon(null);
+
+        if (!codigoCupon.trim()) {
+            setErrorCupon("Ingresá un código de cupón.");
+            return;
+        }
+
+        setBuscandoCupon(true);
+        try {
+            const cuponEncontrado = await buscarCuponPorCodigo(codigoCupon);
+            if (!cuponEncontrado) {
+                setErrorCupon("Cupón no encontrado.");
+                return;
+            }
+            aplicarCupon(cuponEncontrado);
+            setCodigoCupon("");
+        } catch (error) {
+            console.error("Error al buscar cupón:", error);
+            setErrorCupon("Ocurrió un error al validar el cupón. Intentá nuevamente.");
+        } finally {
+            setBuscandoCupon(false);
+        }
+    };
+
+    const handleQuitarCupon = () => {
+        quitarCupon();
+        setErrorCupon(null);
+    };
+
     // Si el carrito está vacío, mostramos un mensaje
     if (cart.length === 0) {
         return (
@@ -34,6 +83,41 @@ export function Cart() {
                 </div>
             ))}
             <hr />
+            <div>
+                {cupon ? (
+                    <div>
+                        <p>
+                            Cupón aplicado: <strong>{cupon.codigo}</strong> ({formatearPorcentaje(cupon.porcentaje)} de descuento)
+                        </p>
+                        <button type="button" onClick={handleQuitarCupon}>
+                            Quitar cupón ❌️
+                        </button>
+                    </div>
+                ) : (
+                    <form onSubmit={handleAplicarCupon}>
+                        <label htmlFor="cart-cupon-codigo">¿Tenés un cupón de descuento?</label>
+                        <input
+                            id="cart-cupon-codigo"
+                            type="text"
+                            placeholder="Ej: DESC10"
+                            value={codigoCupon}
+                            onChange={(e) => setCodigoCupon(e.target.value)}
+                            disabled={buscandoCupon}
+                        />
+                        <button type="submit" disabled={buscandoCupon}>
+                            {buscandoCupon ? "Validando..." : "Aplicar cupón"}
+                        </button>
+                        {errorCupon && <p>{errorCupon}</p>}
+                    </form>
+                )}
+            </div>
+            <hr />
+            {cupon && (
+                <>
+                    <p>Subtotal: {formatearMonto(getCartSubtotal())}</p>
+                    <p>Descuento ({formatearPorcentaje(cupon.porcentaje)}): -{formatearMonto(getCartDiscount())}</p>
+                </>
+            )}
             <h3>Total a pagar: {formatearMonto(getCartTotal())}</h3>
             <button onClick={clearCart}>Vaciar Carrito</button>
             <Link to="/"
