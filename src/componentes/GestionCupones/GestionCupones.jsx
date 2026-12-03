@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { ConfirmModal } from '../ConfirmModal/ConfirmModal';
 import {
     readCupones,
     crearCupon,
@@ -44,9 +45,15 @@ export function GestionCupones() {
         fetchCupones();
     }, []);
 
-    const handleDelete = async (id) => {
-        const confirmacion = window.confirm('¿Está seguro de que desea eliminar este cupón?');
-        if (!confirmacion) return;
+    const [cuponAEliminar, setCuponAEliminar] = useState(null);
+
+    const handleDelete = (id) => {
+        setCuponAEliminar(id);
+    };
+
+    const confirmarEliminacion = async () => {
+        const id = cuponAEliminar;
+        setCuponAEliminar(null);
 
         try {
             await eliminarCupon(id);
@@ -120,7 +127,7 @@ export function GestionCupones() {
                 modoEdicion={cuponAEditar != null}
             />
             {cuponAEditar && (
-                <button type="button" onClick={cancelarEdicion}>
+                <button type="button" className="btn btn-primary" onClick={cancelarEdicion}>
                     Cancelar ❌️
                 </button>
             )}
@@ -132,6 +139,7 @@ export function GestionCupones() {
                         "{cupon.codigo}" - {formatearPorcentaje(cupon.porcentaje)}
                         <button
                             type="button"
+                            className="btn btn-primary"
                             onClick={() => handleEdit(cupon)}
                             style={{ marginLeft: '10px' }}
                         >
@@ -139,6 +147,7 @@ export function GestionCupones() {
                         </button>
                         <button
                             type="button"
+                            className="btn btn-primary"
                             onClick={() => handleDelete(cupon.id)}
                             style={{ marginLeft: '10px' }}
                         >
@@ -147,6 +156,13 @@ export function GestionCupones() {
                     </li>
                 ))}
             </ul>
+            <ConfirmModal
+                abierto={cuponAEliminar != null}
+                titulo="Eliminar cupón"
+                mensaje="¿Está seguro de que desea eliminar este cupón?"
+                onConfirmar={confirmarEliminacion}
+                onCancelar={() => setCuponAEliminar(null)}
+            />
         </div>
     );
 }

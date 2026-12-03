@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {toast} from 'react-toastify';
+import {ConfirmModal} from '../ConfirmModal/ConfirmModal';
 import {
     readProductos,
     crearProducto,
@@ -79,16 +80,21 @@ export function Gestion() {
     }, []);
 
 
-    const handleDelete = async (id) => {
-        const confirmacion = window.confirm("¿Está seguro de que desea eliminar este producto?");
-        if (confirmacion) {
-            await eliminarProducto(id); // Actualizamos el estado local para reflejar el cambio en la UI inmediatamente.
-            setProductos(productos.filter(prod => prod.id !== id));
-            if (productoAEditar?.id === id) {
-                cancelarEdicion();
-            }
-            toast.info("Producto eliminado.");
+    const [productoAEliminar, setProductoAEliminar] = useState(null);
+
+    const handleDelete = (id) => {
+        setProductoAEliminar(id);
+    };
+
+    const confirmarEliminacion = async () => {
+        const id = productoAEliminar;
+        setProductoAEliminar(null);
+        await eliminarProducto(id); // Actualizamos el estado local para reflejar el cambio en la UI inmediatamente.
+        setProductos(productos.filter(prod => prod.id !== id));
+        if (productoAEditar?.id === id) {
+            cancelarEdicion();
         }
+        toast.info("Producto eliminado.");
     };
 
     const manejarEnvio = async (evento) => {
@@ -209,7 +215,7 @@ export function Gestion() {
                                 modoEdicion={productoAEditar != null}
                                 loading={loadingImgBB}
             />
-            <button onClick={() => cancelarEdicion()}>
+            <button className="btn btn-primary" onClick={() => cancelarEdicion()}>
                 Cancelar ❌️
             </button>
             <hr/>
@@ -222,16 +228,23 @@ export function Gestion() {
                     {productos.map((prod) => (
                         <li key={prod.id}>
                             {prod.nombre} - {formatearMonto(prod.precio)}
-                            <button onClick={() => handleEdit(prod)} style={{ marginLeft: '10px' }}>
+                            <button className="btn btn-primary" onClick={() => handleEdit(prod)} style={{ marginLeft: '10px' }}>
                                 Editar ✏️
                             </button>
-                            <button onClick={() => handleDelete(prod.id)} style={{ marginLeft: '10px' }}>
+                            <button className="btn btn-primary" onClick={() => handleDelete(prod.id)} style={{ marginLeft: '10px' }}>
                                 Eliminar ❌️
                             </button>
                         </li>
                     ))}
                 </ul>
             )}
+            <ConfirmModal
+                abierto={productoAEliminar != null}
+                titulo="Eliminar producto"
+                mensaje="¿Está seguro de que desea eliminar este producto?"
+                onConfirmar={confirmarEliminacion}
+                onCancelar={() => setProductoAEliminar(null)}
+            />
         </div>
     );
 }

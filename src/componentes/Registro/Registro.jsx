@@ -1,12 +1,14 @@
 import {useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {useAuth} from '../../context/useAuth';
+import {ConfirmModal} from '../ConfirmModal/ConfirmModal';
 
 export function Registro() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [mostrarModalEmailEnUso, setMostrarModalEmailEnUso] = useState(false);
     const navigate = useNavigate();
     const {signup} = useAuth();
 
@@ -24,17 +26,7 @@ export function Registro() {
         } catch (error) {
             // Aquí es donde manejamos el caso específico que nos interesa
             if (error.code === 'auth/email-already-in-use') {
-                // Usamos window.confirm para hacer la pregunta al usuario
-                const quiereLoguearse = window.confirm(
-                    'Este correo electrónico ya está registrado. ¿Desea intentar iniciar sesión?'
-                );
-                if (quiereLoguearse) {
-                    // Si el usuario confirma, lo redirigimos a la página de login
-                    navigate('/login');
-                } else {
-                    // Si el usuario cancela, lo redirigimos a la página de inicio
-                    navigate('/');
-                }
+                setMostrarModalEmailEnUso(true);
             } else {
                 // Para cualquier otro error (contraseña débil, email inválido, etc.),
                 // mostramos un mensaje genérico.
@@ -72,10 +64,23 @@ export function Registro() {
                     />
                 </div>
                 {error && <p>{error}</p>}
-                <button type="submit" disabled={loading}>
+                <button type="submit" className="btn btn-primary" disabled={loading}>
                     {loading ? 'Registrando...' : 'Registrarse'}
                 </button>
             </form>
+            <ConfirmModal
+                abierto={mostrarModalEmailEnUso}
+                titulo="Correo ya registrado"
+                mensaje="Este correo electrónico ya está registrado. ¿Desea intentar iniciar sesión?"
+                onConfirmar={() => {
+                    setMostrarModalEmailEnUso(false);
+                    navigate('/login');
+                }}
+                onCancelar={() => {
+                    setMostrarModalEmailEnUso(false);
+                    navigate('/');
+                }}
+            />
         </div>
     );
 }
