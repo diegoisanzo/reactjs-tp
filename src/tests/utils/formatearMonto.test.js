@@ -6,42 +6,20 @@ const SPACE = ' ';
 const pesos = (valor) => `$${SPACE}${valor}`;
 
 describe('formatearMonto', () => {
-    it('should format an integer with the peso sign and two decimals', () => {
-        expect(formatearMonto(99)).toBe(pesos('99,00'));
-    });
-
-    it('should format zero', () => {
-        expect(formatearMonto(0)).toBe(pesos('0,00'));
-    });
-
-    it('should use a dot as thousands separator', () => {
-        expect(formatearMonto(1500)).toBe(pesos('1.500,00'));
-        expect(formatearMonto(1234567)).toBe(pesos('1.234.567,00'));
-    });
-
-    it('should use a comma as decimal separator', () => {
-        expect(formatearMonto(1234567.5)).toBe(pesos('1.234.567,50'));
-    });
-
-    it('should round to two decimals', () => {
-        expect(formatearMonto(10.006)).toBe(pesos('10,01'));
-        expect(formatearMonto(10.004)).toBe(pesos('10,00'));
-        expect(formatearMonto(10.999)).toBe(pesos('11,00'));
-    });
-
-    it('should hide floating point errors', () => {
-        expect(formatearMonto(0.1 + 0.2)).toBe(pesos('0,30'));
-    });
-
-    it('should put the minus sign before the peso sign for negative amounts', () => {
-        expect(formatearMonto(-1500)).toBe(`-${pesos('1.500,00')}`);
-    });
-
-    it('should format very large amounts', () => {
-        expect(formatearMonto(1e12)).toBe(pesos('1.000.000.000.000,00'));
-    });
-
-    it('should accept numeric strings, like the ones coming from a form input', () => {
-        expect(formatearMonto('250')).toBe(pesos('250,00'));
+    it.each([
+        ['format an integer with the peso sign and two decimals', 99, pesos('99,00')],
+        ['format zero', 0, pesos('0,00')],
+        ['use a dot as thousands separator (thousands)', 1500, pesos('1.500,00')],
+        ['use a dot as thousands separator (millions)', 1234567, pesos('1.234.567,00')],
+        ['use a comma as decimal separator', 1234567.5, pesos('1.234.567,50')],
+        ['round up to two decimals', 10.006, pesos('10,01')],
+        ['round down to two decimals', 10.004, pesos('10,00')],
+        ['round across integer boundary', 10.999, pesos('11,00')],
+        ['hide floating point errors', 0.1 + 0.2, pesos('0,30')],
+        ['put the minus sign before the peso sign for negative amounts', -1500, `-${pesos('1.500,00')}`],
+        ['format very large amounts', 1e12, pesos('1.000.000.000.000,00')],
+        ['accept numeric strings, like the ones coming from a form input', '250', pesos('250,00')],
+    ])('should %s', (_, entrada, esperado) => {
+        expect(formatearMonto(entrada)).toBe(esperado);
     });
 });

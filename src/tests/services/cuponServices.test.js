@@ -21,6 +21,7 @@ vi.mock('../../services/FirestoreServiceUtils', () => ({
 }));
 
 const COLECCION = 'Cupones';
+const CUPON_ID = 'cup-2';
 const CUPON_DESC10 = { id: '1', codigo: 'DESC10', porcentaje: 10 };
 const CUPONES_MOCK = [
     CUPON_DESC10,
@@ -43,7 +44,7 @@ describe('cuponServices', () => {
 
     it('should create a cupon in the Cupones collection', async () => {
         const nuevoCupon = { codigo: 'DESC15', porcentaje: 15 };
-        const creado = { ...nuevoCupon, id: 'cup-2' };
+        const creado = { ...nuevoCupon, id: CUPON_ID };
         crearDocumento.mockResolvedValue(creado);
 
         const result = await crearCupon(nuevoCupon);
@@ -54,21 +55,21 @@ describe('cuponServices', () => {
 
     it('should update a cupon by id', async () => {
         const datosActualizados = { codigo: 'DESC20', porcentaje: 20 };
-        const actualizado = { ...datosActualizados, id: 'cup-2' };
+        const actualizado = { ...datosActualizados, id: CUPON_ID };
         actualizarDocumento.mockResolvedValue(actualizado);
 
-        const result = await actualizarCupon('cup-2', datosActualizados);
+        const result = await actualizarCupon(CUPON_ID, datosActualizados);
 
-        expect(actualizarDocumento).toHaveBeenCalledWith(COLECCION, 'cup-2', datosActualizados);
+        expect(actualizarDocumento).toHaveBeenCalledWith(COLECCION, CUPON_ID, datosActualizados);
         expect(result).toEqual(actualizado);
     });
 
     it('should delete a cupon by id', async () => {
         eliminarDocumento.mockResolvedValue(undefined);
 
-        await eliminarCupon('cup-2');
+        await eliminarCupon(CUPON_ID);
 
-        expect(eliminarDocumento).toHaveBeenCalledWith(COLECCION, 'cup-2');
+        expect(eliminarDocumento).toHaveBeenCalledWith(COLECCION, CUPON_ID);
     });
 
     it('should find a cupon by code ignoring case and whitespace', async () => {

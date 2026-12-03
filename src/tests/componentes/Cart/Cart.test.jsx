@@ -40,10 +40,17 @@ const renderCart = () => {
     );
 };
 
+const TOTAL_INICIAL = '$ 2.000,00';
+const BOTON_APLICAR = { name: 'Aplicar cupón' };
+
 const aplicarCodigoCupon = (codigo) => {
     const input = screen.getByLabelText('¿Tenés un cupón de descuento?');
     fireEvent.change(input, { target: { value: codigo } });
-    fireEvent.click(screen.getByRole('button', { name: 'Aplicar cupón' }));
+    fireEvent.click(screen.getByRole('button', BOTON_APLICAR));
+};
+
+const expectTotal = (monto) => {
+    expect(screen.getByText(`Total a pagar: ${monto}`)).toBeDefined();
 };
 
 describe('Cart cupones', () => {
@@ -61,7 +68,7 @@ describe('Cart cupones', () => {
 
         renderCart();
 
-        expect(screen.getByText('Total a pagar: $ 2.000,00')).toBeDefined();
+        expectTotal(TOTAL_INICIAL);
 
         aplicarCodigoCupon('desc10');
 
@@ -71,8 +78,8 @@ describe('Cart cupones', () => {
 
         expect(buscarCuponPorCodigo).toHaveBeenCalledWith('desc10');
         expect(screen.getByText('Descuento (10 %): -$ 200,00')).toBeDefined();
-        expect(screen.getByText('Total a pagar: $ 1.800,00')).toBeDefined();
-        expect(screen.queryByRole('button', { name: 'Aplicar cupón' })).toBeNull();
+        expectTotal('$ 1.800,00');
+        expect(screen.queryByRole('button', BOTON_APLICAR)).toBeNull();
     });
 
     it('should show an error message when cupon is not found', async () => {
@@ -85,7 +92,7 @@ describe('Cart cupones', () => {
             expect(screen.getByText('Cupón no encontrado.')).toBeDefined();
         });
 
-        expect(screen.getByText('Total a pagar: $ 2.000,00')).toBeDefined();
+        expectTotal(TOTAL_INICIAL);
     });
 
     it('should remove an applied cupon and restore the original total', async () => {
@@ -99,12 +106,12 @@ describe('Cart cupones', () => {
         aplicarCodigoCupon('PROMO25');
 
         await waitFor(() => {
-            expect(screen.getByText('Total a pagar: $ 1.500,00')).toBeDefined();
+            expectTotal('$ 1.500,00');
         });
 
         fireEvent.click(screen.getByRole('button', { name: 'Quitar cupón ❌️' }));
 
-        expect(screen.getByText('Total a pagar: $ 2.000,00')).toBeDefined();
-        expect(screen.getByRole('button', { name: 'Aplicar cupón' })).toBeDefined();
+        expectTotal(TOTAL_INICIAL);
+        expect(screen.getByRole('button', BOTON_APLICAR)).toBeDefined();
     });
 });

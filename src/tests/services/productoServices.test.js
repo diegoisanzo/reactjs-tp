@@ -23,6 +23,7 @@ vi.mock('../../services/FirestoreServiceUtils', () => ({
 }));
 
 const COLECCION = 'Productos nacionales';
+const PRODUCTO_ID = 'prod-2';
 const PRODUCTO_MOCK = { id: '1', nombre: 'Mate', precio: 5000 };
 
 describe('productoServices', () => {
@@ -51,7 +52,7 @@ describe('productoServices', () => {
 
     it('should create a producto in the Productos nacionales collection', async () => {
         const nuevoProducto = { nombre: 'Termo', precio: 15000 };
-        const creado = { ...nuevoProducto, id: 'prod-2' };
+        const creado = { ...nuevoProducto, id: PRODUCTO_ID };
         crearDocumento.mockResolvedValue(creado);
 
         const result = await crearProducto(nuevoProducto);
@@ -62,14 +63,14 @@ describe('productoServices', () => {
 
     it('should update a producto by id', async () => {
         const datosActualizados = { nombre: 'Termo Acero', precio: 18000 };
-        const actualizado = { ...datosActualizados, id: 'prod-2' };
+        const actualizado = { ...datosActualizados, id: PRODUCTO_ID };
         actualizarDocumento.mockResolvedValue(actualizado);
 
-        const result = await actualizarProducto('prod-2', datosActualizados);
+        const result = await actualizarProducto(PRODUCTO_ID, datosActualizados);
 
         expect(actualizarDocumento).toHaveBeenCalledWith(
             COLECCION,
-            'prod-2',
+            PRODUCTO_ID,
             datosActualizados
         );
         expect(result).toEqual(actualizado);
@@ -78,8 +79,8 @@ describe('productoServices', () => {
     it('should delete a producto by id', async () => {
         eliminarDocumento.mockResolvedValue(undefined);
 
-        await eliminarProducto('prod-2');
+        await eliminarProducto(PRODUCTO_ID);
 
-        expect(eliminarDocumento).toHaveBeenCalledWith(COLECCION, 'prod-2');
+        expect(eliminarDocumento).toHaveBeenCalledWith(COLECCION, PRODUCTO_ID);
     });
 });
