@@ -6,27 +6,34 @@ import { formatearMonto } from '../../../utils/formatearMonto';
 export function ProductoDetalle() {
     const { id } = useParams();
     const [producto, setProducto] = useState(null);
-    const [cargando, setCargando] = useState(true);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         const obtenerProducto = async () => {
-            setCargando(true);
+            setLoading(true);
+            setError(null);
             try {
                 const encontrado = await readProductoPorId(id);
                 setProducto(encontrado);
-            } catch (error) {
-                console.error('Error al cargar el producto:', error);
+            } catch (err) {
+                console.error('Error al cargar el producto:', err);
+                setError('No se pudo cargar el detalle del producto.');
                 setProducto(null);
             } finally {
-                setCargando(false);
+                setLoading(false);
             }
         };
 
         obtenerProducto();
     }, [id]);
 
-    if (cargando) {
+    if (loading) {
         return <h2>Cargando detalle del producto...</h2>;
+    }
+
+    if (error) {
+        return <h2>{error}</h2>;
     }
 
     if (!producto) {
