@@ -19,7 +19,15 @@ Developed for Talento Tech.
    npm install
    ```
 
-2. Start the development server:
+2. Configure environment variables by copying `.env.example` to `.env` and filling in your values:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   - `VITE_IMGBB_API_KEY`: API key from [ImgBB](https://api.imgbb.com/) used to upload product images.
+
+3. Start the development server:
 
    ```bash
    npm run dev

@@ -95,8 +95,12 @@ export function Gestion() {
         }
         if (imagenFile) {
             // --- Lógica para subir la imagen a Imgbb ---
-            // TODO: MOVE TO .ENV FILE!
-            const apiKey = '3cc4fba47f48888d3eab564bf8444373'; // 🚨 ¡Reemplazá esto con tu clave!
+            const apiKey = import.meta.env.VITE_IMGBB_API_KEY;
+            if (!apiKey) {
+                console.error("Falta configurar VITE_IMGBB_API_KEY en el archivo .env.");
+                alert("Falta configurar la API key de Imgbb.");
+                return;
+            }
             const formData = new FormData();
             formData.append('image', imagenFile);
             try {

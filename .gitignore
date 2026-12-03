@@ -26,6 +26,7 @@ dist-ssr
 
 #misc
 .env*
+!.env.example
 
 # AI assistant instructions
 CLAUDE.md
