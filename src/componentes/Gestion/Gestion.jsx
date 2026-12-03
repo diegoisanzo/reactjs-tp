@@ -18,6 +18,8 @@ const ESTADO_INICIAL_FORM = {
 
 export function Gestion() {
     const [productos, setProductos] = useState([]);
+    const [loadingProductos, setLoadingProductos] = useState(true);
+    const [errorProductos, setErrorProductos] = useState(null);
 
     const [datosForm, setDatosForm] = useState(ESTADO_INICIAL_FORM); //// by diego
 
@@ -49,11 +51,30 @@ export function Gestion() {
     };
 
     useEffect(() => {
+        let activo = true;
         const fetchProductos = async () => {
-            const datos = await readProductos();
-            setProductos(datos);
+            setLoadingProductos(true);
+            setErrorProductos(null);
+            try {
+                const datos = await readProductos();
+                if (activo) {
+                    setProductos(datos);
+                }
+            } catch (error) {
+                console.error("Error al cargar los productos:", error);
+                if (activo) {
+                    setErrorProductos("No se pudieron cargar los productos. Intentá nuevamente.");
+                }
+            } finally {
+                if (activo) {
+                    setLoadingProductos(false);
+                }
+            }
         };
         fetchProductos();
+        return () => {
+            activo = false;
+        };
     }, []);
 
 
@@ -105,7 +126,7 @@ export function Gestion() {
             formData.append('image', imagenFile);
             try {
                 console.log("Subiendo imagen a Imgbb...");
-                setLoading(true);
+                setLoadingImgBB(true);
                 const response = await
                     fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
                         method: 'POST',
@@ -122,7 +143,7 @@ export function Gestion() {
                 alert("Hubo un error al subir la imagen. Por favor, intentá de nuevo.");
                 return;
             } finally {
-                setLoading(false);
+                setLoadingImgBB(false);
             }
         }
 
@@ -156,7 +177,7 @@ export function Gestion() {
 
 
 
-    const [loading, setLoading] = useState(false);
+    const [loadingImgBB, setLoadingImgBB] = useState(false);
 
     const handleEdit = (prod) => {
         setProductoAEditar(prod);
@@ -185,7 +206,7 @@ export function Gestion() {
                                 manejarCambioImagen={manejarCambioImagen}
                                 inputImagenRef={inputImagenRef}
                                 modoEdicion={productoAEditar != null}
-                                loading={loading}
+                                loading={loadingImgBB}
             />
             <button onClick={() => cancelarEdicion()}>
                 Cancelar ❌️
@@ -193,19 +214,23 @@ export function Gestion() {
             <hr/>
             <h3>Lista de Productos</h3>
             {/* TODO: reemplazar con <ListadoProductos productos={productos}/> */}
-            <ul>
-                {productos.map((prod) => (
-                    <li key={prod.id}>
-                        {prod.nombre} - {formatearMonto(prod.precio)}
-                        <button onClick={() => handleEdit(prod)} style={{ marginLeft: '10px' }}>
-                            Editar ✏️
-                        </button>
-                        <button onClick={() => handleDelete(prod.id)} style={{ marginLeft: '10px' }}>
-                            Eliminar ❌️
-                        </button>
-                    </li>
-                ))}
-            </ul>
+            {loadingProductos && <p>Cargando productos...</p>}
+            {!loadingProductos && errorProductos && <p>{errorProductos}</p>}
+            {!loadingProductos && !errorProductos && (
+                <ul>
+                    {productos.map((prod) => (
+                        <li key={prod.id}>
+                            {prod.nombre} - {formatearMonto(prod.precio)}
+                            <button onClick={() => handleEdit(prod)} style={{ marginLeft: '10px' }}>
+                                Editar ✏️
+                            </button>
+                            <button onClick={() => handleDelete(prod.id)} style={{ marginLeft: '10px' }}>
+                                Eliminar ❌️
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 }
