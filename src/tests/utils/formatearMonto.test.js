@@ -19,6 +19,12 @@ describe('formatearMonto', () => {
         ['put the minus sign before the peso sign for negative amounts', -1500, `-${pesos('1.500,00')}`],
         ['format very large amounts', 1e12, pesos('1.000.000.000.000,00')],
         ['accept numeric strings, like the ones coming from a form input', '250', pesos('250,00')],
+        ['fallback to zero for null', null, pesos('0,00')],
+        ['fallback to zero for undefined', undefined, pesos('0,00')],
+        ['fallback to zero for NaN', Number.NaN, pesos('0,00')],
+        ['fallback to zero for non-numeric strings', 'abc', pesos('0,00')],
+        ['fallback to zero for empty strings', '   ', pesos('0,00')],
+        ['fallback to zero for non-finite numbers', Number.POSITIVE_INFINITY, pesos('0,00')],
     ])('should %s', (_, entrada, esperado) => {
         expect(formatearMonto(entrada)).toBe(esperado);
     });
