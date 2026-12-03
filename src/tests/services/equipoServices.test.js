@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { leerColeccion } from '../../services/FirestoreServiceUtils';
 import { readEquipo } from '../../services/equipoServices';
 
@@ -7,10 +7,6 @@ vi.mock('../../services/FirestoreServiceUtils', () => ({
 }));
 
 describe('equipoServices', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-    });
-
     it('should read all team members from the Equipo collection', async () => {
         const mockEquipo = [{ id: '1', nombre: 'Ana', rol: 'Desarrolladora' }];
         leerColeccion.mockResolvedValue(mockEquipo);

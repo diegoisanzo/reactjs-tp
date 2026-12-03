@@ -1,12 +1,18 @@
 // @vitest-environment jsdom
 import { useEffect } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Cart } from '../../../componentes/Cart/Cart';
 import { CartProvider } from '../../../context/CartProvider';
 import { useCart } from '../../../context/useCart';
 import { buscarCuponPorCodigo } from '../../../services/cuponServices';
+import {
+    clickBoton,
+    completarCampo,
+    esperarTexto,
+    expectTextoVisible,
+} from '../../helpers/domTestHelper';
 
 vi.mock('../../../services/cuponServices', () => ({
     buscarCuponPorCodigo: vi.fn(),
@@ -34,23 +40,18 @@ const renderCart = () => {
 };
 
 const TOTAL_INICIAL = '$ 2.000,00';
-const BOTON_APLICAR = { name: 'Aplicar cupón' };
+const BOTON_APLICAR = 'Aplicar cupón';
 
 const aplicarCodigoCupon = (codigo) => {
-    fireEvent.change(screen.getByLabelText('¿Tenés un cupón de descuento?'), { target: { value: codigo } });
-    fireEvent.click(screen.getByRole('button', BOTON_APLICAR));
+    completarCampo('¿Tenés un cupón de descuento?', codigo);
+    clickBoton(BOTON_APLICAR);
 };
 
 const expectTotal = (monto) => {
-    expect(screen.getByText(`Total a pagar: ${monto}`)).toBeDefined();
+    expectTextoVisible(`Total a pagar: ${monto}`);
 };
 
 describe('Cart cupones', () => {
-    beforeEach(() => {
-        cleanup();
-        vi.clearAllMocks();
-    });
-
     it('should apply a valid cupon and discount the cart total', async () => {
         buscarCuponPorCodigo.mockResolvedValue({
             id: 'cup-1',
@@ -64,14 +65,12 @@ describe('Cart cupones', () => {
 
         aplicarCodigoCupon('desc10');
 
-        await waitFor(() => {
-            expect(screen.getByText('DESC10')).toBeDefined();
-        });
+        await esperarTexto('DESC10');
 
         expect(buscarCuponPorCodigo).toHaveBeenCalledWith('desc10');
-        expect(screen.getByText('Descuento (10 %): -$ 200,00')).toBeDefined();
+        expectTextoVisible('Descuento (10 %): -$ 200,00');
         expectTotal('$ 1.800,00');
-        expect(screen.queryByRole('button', BOTON_APLICAR)).toBeNull();
+        expect(screen.queryByRole('button', { name: BOTON_APLICAR })).toBeNull();
     });
 
     it('should show an error message when cupon is not found', async () => {
@@ -80,9 +79,7 @@ describe('Cart cupones', () => {
         renderCart();
         aplicarCodigoCupon('NOEXISTE');
 
-        await waitFor(() => {
-            expect(screen.getByText('Cupón no encontrado.')).toBeDefined();
-        });
+        await esperarTexto('Cupón no encontrado.');
 
         expectTotal(TOTAL_INICIAL);
     });
@@ -101,9 +98,9 @@ describe('Cart cupones', () => {
             expectTotal('$ 1.500,00');
         });
 
-        fireEvent.click(screen.getByRole('button', { name: 'Quitar cupón ❌️' }));
+        clickBoton('Quitar cupón ❌️');
 
         expectTotal(TOTAL_INICIAL);
-        expect(screen.getByRole('button', BOTON_APLICAR)).toBeDefined();
+        expect(screen.getByRole('button', { name: BOTON_APLICAR })).toBeDefined();
     });
 });

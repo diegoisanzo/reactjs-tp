@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
     actualizarDocumento,
     crearDocumento,
@@ -27,10 +27,6 @@ const PRODUCTO_ID = 'prod-2';
 const PRODUCTO_MOCK = { id: '1', nombre: 'Mate', precio: 5000 };
 
 describe('productoServices', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-    });
-
     it('should read all productos from the Productos nacionales collection', async () => {
         const mockProductos = [PRODUCTO_MOCK];
         leerColeccion.mockResolvedValue(mockProductos);

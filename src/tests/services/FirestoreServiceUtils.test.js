@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
     addDoc,
     collection,
@@ -56,10 +56,6 @@ const mockDocRef = (path) => {
 };
 
 describe('FirestoreServiceUtils', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-    });
-
     describe('leerColeccion', () => {
         it('should return all documents with their ids', async () => {
             const colRef = mockCollectionRef(COLECCION_PRODUCTOS);

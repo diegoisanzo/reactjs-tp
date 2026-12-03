@@ -1,4 +1,5 @@
-import { vi } from 'vitest';
+import { afterEach, beforeEach, vi } from 'vitest';
+import { cleanup } from '@testing-library/react';
 
 vi.mock('react-toastify', () => ({
     toast: {
@@ -9,3 +10,13 @@ vi.mock('react-toastify', () => ({
     },
     ToastContainer: () => null,
 }));
+
+beforeEach(() => {
+    vi.clearAllMocks();
+});
+
+afterEach(() => {
+    if (typeof document !== 'undefined') {
+        cleanup();
+    }
+});

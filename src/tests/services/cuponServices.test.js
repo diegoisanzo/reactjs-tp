@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
     actualizarDocumento,
     buscarDocumentoPorCampo,
@@ -31,10 +31,6 @@ const CUPONES_MOCK = [
 ];
 
 describe('cuponServices', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-    });
-
     it('should read all cupones from the Cupones collection', async () => {
         leerColeccion.mockResolvedValue(CUPONES_MOCK);
 

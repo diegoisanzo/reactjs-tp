@@ -1,7 +1,13 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { describe, it, vi } from 'vitest';
+import { render } from '@testing-library/react';
 import { Gestion } from '../../../componentes/Gestion/Gestion';
+import {
+    esperarTexto,
+    expectTextoAusente,
+    expectTextoVisible,
+} from '../../helpers/domTestHelper';
+import { crearPromesaDiferida, silenciarConsoleError } from '../../helpers/mockTestHelper';
 
 const mockReadProductos = vi.fn();
 
@@ -12,46 +18,32 @@ vi.mock('../../../services/productoServices', () => ({
     eliminarProducto: vi.fn(),
 }));
 
-describe('Gestion', () => {
-    beforeEach(() => {
-        cleanup();
-        vi.clearAllMocks();
-    });
+const TEXTO_CARGANDO = 'Cargando productos...';
 
+describe('Gestion', () => {
     it('should show loading state while fetching products and then render the list', async () => {
-        let resolveProductos;
-        mockReadProductos.mockImplementation(
-            () => new Promise((resolve) => {
-                resolveProductos = resolve;
-            })
-        );
+        const { promise, resolve } = crearPromesaDiferida();
+        mockReadProductos.mockImplementation(() => promise);
 
         render(<Gestion />);
 
-        expect(screen.getByText('Cargando productos...')).toBeDefined();
+        expectTextoVisible(TEXTO_CARGANDO);
 
-        resolveProductos([
+        resolve([
             { id: '1', nombre: 'Remera', precio: 15000, stock: 5, categoria: 'ropa', imagen: '' },
         ]);
 
-        await waitFor(() => {
-            expect(screen.getByText(/Remera/)).toBeDefined();
-        });
-        expect(screen.queryByText('Cargando productos...')).toBeNull();
+        await esperarTexto(/Remera/);
+        expectTextoAusente(TEXTO_CARGANDO);
     });
 
     it('should show error message when fetching products fails', async () => {
-        const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+        silenciarConsoleError();
         mockReadProductos.mockRejectedValueOnce(new Error('Firestore error'));
 
         render(<Gestion />);
 
-        await waitFor(() => {
-            expect(
-                screen.getByText('No se pudieron cargar los productos. Intentá nuevamente.')
-            ).toBeDefined();
-        });
-        expect(screen.queryByText('Cargando productos...')).toBeNull();
-        consoleErrorSpy.mockRestore();
+        await esperarTexto('No se pudieron cargar los productos. Intentá nuevamente.');
+        expectTextoAusente(TEXTO_CARGANDO);
     });
 });

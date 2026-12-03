@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, it, vi } from 'vitest';
+import { render } from '@testing-library/react';
 import { GestionCupones } from '../../../componentes/GestionCupones/GestionCupones';
+import {
+    clickBoton,
+    completarCampo,
+    esperarTexto,
+    expectValorCampo,
+} from '../../helpers/domTestHelper';
+import { silenciarConsoleError } from '../../helpers/mockTestHelper';
 import { expectToastError } from '../../helpers/toastTestHelper';
 
 const mockReadCupones = vi.fn();
@@ -16,17 +23,13 @@ vi.mock('../../../services/cuponServices', () => ({
     eliminarCupon: (...args) => mockEliminarCupon(...args),
 }));
 
+const LABEL_CODIGO = /Código del cupón/i;
+const LABEL_PORCENTAJE = /Porcentaje de descuento/i;
+const ERROR_GUARDAR = 'Ocurrió un error al guardar el cupón. Intente nuevamente.';
+
 describe('GestionCupones', () => {
-    let consoleErrorSpy;
-
     beforeEach(() => {
-        cleanup();
-        vi.clearAllMocks();
-        consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    });
-
-    afterEach(() => {
-        consoleErrorSpy.mockRestore();
+        silenciarConsoleError();
     });
 
     it('should show an error toast when creating a coupon fails', async () => {
@@ -35,16 +38,12 @@ describe('GestionCupones', () => {
 
         render(<GestionCupones />);
 
-        fireEvent.change(screen.getByLabelText(/Código del cupón/i), {
-            target: { value: 'DESC10' },
-        });
-        fireEvent.change(screen.getByLabelText(/Porcentaje de descuento/i), {
-            target: { value: '10' },
-        });
-        fireEvent.click(screen.getByRole('button', { name: /Guardar Nuevo Cupón/i }));
+        completarCampo(LABEL_CODIGO, 'DESC10');
+        completarCampo(LABEL_PORCENTAJE, '10');
+        clickBoton(/Guardar Nuevo Cupón/i);
 
-        await expectToastError('Ocurrió un error al guardar el cupón. Intente nuevamente.');
-        expect(screen.getByLabelText(/Código del cupón/i).value).toBe('DESC10');
+        await expectToastError(ERROR_GUARDAR);
+        expectValorCampo(LABEL_CODIGO, 'DESC10');
     });
 
     it('should show an error toast when updating a coupon fails', async () => {
@@ -55,17 +54,13 @@ describe('GestionCupones', () => {
 
         render(<GestionCupones />);
 
-        await waitFor(() => {
-            expect(screen.getByText(/PROMO20/)).toBeDefined();
-        });
+        await esperarTexto(/PROMO20/);
 
-        fireEvent.click(screen.getByRole('button', { name: /Editar/i }));
-        fireEvent.change(screen.getByLabelText(/Porcentaje de descuento/i), {
-            target: { value: '25' },
-        });
-        fireEvent.click(screen.getByRole('button', { name: /Actualizar Cupón/i }));
+        clickBoton(/Editar/i);
+        completarCampo(LABEL_PORCENTAJE, '25');
+        clickBoton(/Actualizar Cupón/i);
 
-        await expectToastError('Ocurrió un error al guardar el cupón. Intente nuevamente.');
-        expect(screen.getByLabelText(/Código del cupón/i).value).toBe('PROMO20');
+        await expectToastError(ERROR_GUARDAR);
+        expectValorCampo(LABEL_CODIGO, 'PROMO20');
     });
 });

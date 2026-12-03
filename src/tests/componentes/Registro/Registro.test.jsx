@@ -1,8 +1,13 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, screen } from '@testing-library/react';
 import { Registro } from '../../../componentes/Registro/Registro';
+import {
+    completarCampo,
+    esperarTexto,
+    renderConRutas,
+} from '../../helpers/domTestHelper';
+import { crearPromesaDiferida, silenciarConsoleError } from '../../helpers/mockTestHelper';
 
 const mockSignup = vi.fn();
 
@@ -10,42 +15,21 @@ vi.mock('../../../context/useAuth', () => ({
     useAuth: () => ({ signup: mockSignup }),
 }));
 
-const renderRegistro = () => {
-    return render(
-        <MemoryRouter initialEntries={['/registro']}>
-            <Routes>
-                <Route path="/" element={<div>Inicio</div>} />
-                <Route path="/login" element={<div>Login</div>} />
-                <Route path="/registro" element={<Registro />} />
-            </Routes>
-        </MemoryRouter>
-    );
+const renderRegistro = () => renderConRutas('/registro', <Registro />);
+
+const completarFormularioRegistro = (email, password) => {
+    completarCampo('Correo Electrónico', email);
+    completarCampo('Contraseña', password);
+    return screen.getByRole('button', { name: 'Registrarse' });
 };
 
 describe('Registro', () => {
-    beforeEach(() => {
-        cleanup();
-        vi.clearAllMocks();
-    });
-
     it('should disable submit button and prevent duplicate signup calls while loading', async () => {
-        let resolveSignup;
-        mockSignup.mockImplementation(
-            () => new Promise((resolve) => {
-                resolveSignup = resolve;
-            })
-        );
+        const { promise, resolve } = crearPromesaDiferida();
+        mockSignup.mockImplementation(() => promise);
 
         renderRegistro();
-
-        fireEvent.change(screen.getByLabelText('Correo Electrónico'), {
-            target: { value: 'nuevo@test.com' },
-        });
-        fireEvent.change(screen.getByLabelText('Contraseña'), {
-            target: { value: '123456' },
-        });
-
-        const button = screen.getByRole('button', { name: 'Registrarse' });
+        const button = completarFormularioRegistro('nuevo@test.com', '123456');
         const form = button.closest('form');
 
         fireEvent.click(button);
@@ -57,39 +41,24 @@ describe('Registro', () => {
         fireEvent.submit(form);
         expect(mockSignup).toHaveBeenCalledTimes(1);
 
-        resolveSignup();
+        resolve();
 
-        await waitFor(() => {
-            expect(screen.getByText('Inicio')).toBeDefined();
-        });
+        await esperarTexto('Inicio');
     });
 
     it('should re-enable submit button and display error message when signup fails', async () => {
-        const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+        silenciarConsoleError();
         mockSignup.mockRejectedValueOnce(new Error('weak-password'));
 
         renderRegistro();
-
-        fireEvent.change(screen.getByLabelText('Correo Electrónico'), {
-            target: { value: 'nuevo@test.com' },
-        });
-        fireEvent.change(screen.getByLabelText('Contraseña'), {
-            target: { value: '123' },
-        });
-
-        const button = screen.getByRole('button', { name: 'Registrarse' });
+        const button = completarFormularioRegistro('nuevo@test.com', '123');
         fireEvent.click(button);
 
-        await waitFor(() => {
-            expect(
-                screen.getByText(
-                    'Ocurrió un error al registrar el usuario. Verifique los datos e intente nuevamente.'
-                )
-            ).toBeDefined();
-        });
+        await esperarTexto(
+            'Ocurrió un error al registrar el usuario. Verifique los datos e intente nuevamente.'
+        );
 
         expect(button.disabled).toBe(false);
         expect(button.textContent).toBe('Registrarse');
-        consoleErrorSpy.mockRestore();
     });
 });

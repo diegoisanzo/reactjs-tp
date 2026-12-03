@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { describe, it, vi } from 'vitest';
 import { ProtectedRoute } from '../../../componentes/ProtectedRoute/ProtectedRoute';
+import { expectTextoVisible, renderConRutas } from '../../helpers/domTestHelper';
 
 const mockUseAuth = vi.fn();
 
@@ -10,68 +9,44 @@ vi.mock('../../../context/useAuth', () => ({
     useAuth: () => mockUseAuth(),
 }));
 
-const renderProtectedRoute = (rolesPermitidos) => {
-    return render(
-        <MemoryRouter initialEntries={['/admin']}>
-            <Routes>
-                <Route path="/" element={<div>Inicio</div>} />
-                <Route path="/login" element={<div>Login</div>} />
-                <Route
-                    path="/admin"
-                    element={
-                        <ProtectedRoute rolesPermitidos={rolesPermitidos}>
-                            <div>Contenido Protegido</div>
-                        </ProtectedRoute>
-                    }
-                />
-            </Routes>
-        </MemoryRouter>
+const renderConAuth = (authState, rolesPermitidos) => {
+    mockUseAuth.mockReturnValue(authState);
+    return renderConRutas(
+        '/admin',
+        <ProtectedRoute rolesPermitidos={rolesPermitidos}>
+            <div>Contenido Protegido</div>
+        </ProtectedRoute>
     );
 };
 
 describe('ProtectedRoute', () => {
-    beforeEach(() => {
-        cleanup();
-        vi.clearAllMocks();
-    });
-
     it('should render loading state while auth is loading', () => {
-        mockUseAuth.mockReturnValue({ user: null, loading: true });
+        renderConAuth({ user: null, loading: true }, ['admin']);
 
-        renderProtectedRoute(['admin']);
-
-        expect(screen.getByText('Cargando...')).toBeDefined();
+        expectTextoVisible('Cargando...');
     });
 
     it('should redirect to /login when user is not authenticated', () => {
-        mockUseAuth.mockReturnValue({ user: null, loading: false });
+        renderConAuth({ user: null, loading: false }, ['admin']);
 
-        renderProtectedRoute(['admin']);
-
-        expect(screen.getByText('Login')).toBeDefined();
+        expectTextoVisible('Login');
     });
 
     it('should redirect to / when authenticated user lacks required role', () => {
-        mockUseAuth.mockReturnValue({ user: { email: 'user@test.com', rol: 'cliente' }, loading: false });
+        renderConAuth({ user: { email: 'user@test.com', rol: 'cliente' }, loading: false }, ['admin']);
 
-        renderProtectedRoute(['admin']);
-
-        expect(screen.getByText('Inicio')).toBeDefined();
+        expectTextoVisible('Inicio');
     });
 
     it('should render children when user has an allowed role', () => {
-        mockUseAuth.mockReturnValue({ user: { email: 'admin@test.com', rol: 'admin' }, loading: false });
+        renderConAuth({ user: { email: 'admin@test.com', rol: 'admin' }, loading: false }, ['admin']);
 
-        renderProtectedRoute(['admin']);
-
-        expect(screen.getByText('Contenido Protegido')).toBeDefined();
+        expectTextoVisible('Contenido Protegido');
     });
 
     it('should render children when user is authenticated and no roles are required', () => {
-        mockUseAuth.mockReturnValue({ user: { email: 'user@test.com', rol: 'cliente' }, loading: false });
+        renderConAuth({ user: { email: 'user@test.com', rol: 'cliente' }, loading: false }, undefined);
 
-        renderProtectedRoute(undefined);
-
-        expect(screen.getByText('Contenido Protegido')).toBeDefined();
+        expectTextoVisible('Contenido Protegido');
     });
 });
