@@ -35,19 +35,15 @@ describe('productoServices', () => {
         const mockProductos = [PRODUCTO_MOCK];
         leerColeccion.mockResolvedValue(mockProductos);
 
-        const result = await readProductos();
-
+        expect(await readProductos()).toEqual(mockProductos);
         expect(leerColeccion).toHaveBeenCalledWith(COLECCION);
-        expect(result).toEqual(mockProductos);
     });
 
     it('should read a single producto by id', async () => {
         leerDocumentoPorId.mockResolvedValue(PRODUCTO_MOCK);
 
-        const result = await readProductoPorId('1');
-
+        expect(await readProductoPorId('1')).toEqual(PRODUCTO_MOCK);
         expect(leerDocumentoPorId).toHaveBeenCalledWith(COLECCION, '1');
-        expect(result).toEqual(PRODUCTO_MOCK);
     });
 
     it('should create a producto in the Productos nacionales collection', async () => {
@@ -55,10 +51,8 @@ describe('productoServices', () => {
         const creado = { ...nuevoProducto, id: PRODUCTO_ID };
         crearDocumento.mockResolvedValue(creado);
 
-        const result = await crearProducto(nuevoProducto);
-
+        expect(await crearProducto(nuevoProducto)).toEqual(creado);
         expect(crearDocumento).toHaveBeenCalledWith(COLECCION, nuevoProducto);
-        expect(result).toEqual(creado);
     });
 
     it('should update a producto by id', async () => {
@@ -66,14 +60,12 @@ describe('productoServices', () => {
         const actualizado = { ...datosActualizados, id: PRODUCTO_ID };
         actualizarDocumento.mockResolvedValue(actualizado);
 
-        const result = await actualizarProducto(PRODUCTO_ID, datosActualizados);
-
+        expect(await actualizarProducto(PRODUCTO_ID, datosActualizados)).toEqual(actualizado);
         expect(actualizarDocumento).toHaveBeenCalledWith(
             COLECCION,
             PRODUCTO_ID,
             datosActualizados
         );
-        expect(result).toEqual(actualizado);
     });
 
     it('should delete a producto by id', async () => {

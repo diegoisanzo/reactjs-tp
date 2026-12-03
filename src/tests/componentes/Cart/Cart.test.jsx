@@ -12,18 +12,11 @@ vi.mock('../../../services/cuponServices', () => ({
     buscarCuponPorCodigo: vi.fn(),
 }));
 
-const productoMock = {
-    id: 'prod-1',
-    nombre: 'Mouse Gamer',
-    precio: 1000,
-    stock: 10,
-};
-
 function CartConProductoInicial() {
     const { addToCart } = useCart();
 
     useEffect(() => {
-        addToCart(productoMock, 2);
+        addToCart({ id: 'prod-1', nombre: 'Mouse Gamer', precio: 1000, stock: 10 }, 2);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -44,8 +37,7 @@ const TOTAL_INICIAL = '$ 2.000,00';
 const BOTON_APLICAR = { name: 'Aplicar cupón' };
 
 const aplicarCodigoCupon = (codigo) => {
-    const input = screen.getByLabelText('¿Tenés un cupón de descuento?');
-    fireEvent.change(input, { target: { value: codigo } });
+    fireEvent.change(screen.getByLabelText('¿Tenés un cupón de descuento?'), { target: { value: codigo } });
     fireEvent.click(screen.getByRole('button', BOTON_APLICAR));
 };
 

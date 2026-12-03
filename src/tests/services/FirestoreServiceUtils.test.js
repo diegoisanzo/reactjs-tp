@@ -56,23 +56,19 @@ describe('FirestoreServiceUtils', () => {
                 ],
             });
 
-            const result = await leerColeccion(COLECCION_PRODUCTOS);
-
-            expect(collection).toHaveBeenCalledWith(db, COLECCION_PRODUCTOS);
-            expect(getDocs).toHaveBeenCalledWith(colRef);
-            expect(result).toEqual([
+            expect(await leerColeccion(COLECCION_PRODUCTOS)).toEqual([
                 { id: '1', ...MATE },
                 { id: '2', ...termo },
             ]);
+            expect(collection).toHaveBeenCalledWith(db, COLECCION_PRODUCTOS);
+            expect(getDocs).toHaveBeenCalledWith(colRef);
         });
 
         it('should return an empty array when the collection has no documents', async () => {
             mockCollectionRef(COLECCION_PRODUCTOS);
             getDocs.mockResolvedValue({ docs: [] });
 
-            const result = await leerColeccion(COLECCION_PRODUCTOS);
-
-            expect(result).toEqual([]);
+            expect(await leerColeccion(COLECCION_PRODUCTOS)).toEqual([]);
         });
     });
 
@@ -85,11 +81,9 @@ describe('FirestoreServiceUtils', () => {
                 data: () => MATE,
             });
 
-            const result = await leerDocumentoPorId(COLECCION_PRODUCTOS, 'abc');
-
+            expect(await leerDocumentoPorId(COLECCION_PRODUCTOS, 'abc')).toEqual({ id: 'abc', ...MATE });
             expect(doc).toHaveBeenCalledWith(db, COLECCION_PRODUCTOS, 'abc');
             expect(getDoc).toHaveBeenCalledWith(docRef);
-            expect(result).toEqual({ id: 'abc', ...MATE });
         });
 
         it('should return null when the document does not exist', async () => {
@@ -98,11 +92,9 @@ describe('FirestoreServiceUtils', () => {
                 exists: () => false,
             });
 
-            const result = await leerDocumentoPorId(COLECCION_PRODUCTOS, 'inexistente');
-
+            expect(await leerDocumentoPorId(COLECCION_PRODUCTOS, 'inexistente')).toBeNull();
             expect(doc).toHaveBeenCalledWith(db, COLECCION_PRODUCTOS, 'inexistente');
             expect(getDoc).toHaveBeenCalledWith(docRef);
-            expect(result).toBeNull();
         });
     });
 
@@ -112,11 +104,9 @@ describe('FirestoreServiceUtils', () => {
             const nuevoCupon = { codigo: 'DESC10', descuento: 10 };
             addDoc.mockResolvedValue({ id: 'nuevo-id' });
 
-            const result = await crearDocumento(COLECCION_CUPONES, nuevoCupon);
-
+            expect(await crearDocumento(COLECCION_CUPONES, nuevoCupon)).toEqual({ ...nuevoCupon, id: 'nuevo-id' });
             expect(collection).toHaveBeenCalledWith(db, COLECCION_CUPONES);
             expect(addDoc).toHaveBeenCalledWith(colRef, nuevoCupon);
-            expect(result).toEqual({ ...nuevoCupon, id: 'nuevo-id' });
         });
     });
 
@@ -126,11 +116,12 @@ describe('FirestoreServiceUtils', () => {
             const datosActualizados = { codigo: 'DESC20', descuento: 20 };
             updateDoc.mockResolvedValue(undefined);
 
-            const result = await actualizarDocumento(COLECCION_CUPONES, CUPON_ID, datosActualizados);
-
+            expect(await actualizarDocumento(COLECCION_CUPONES, CUPON_ID, datosActualizados)).toEqual({
+                ...datosActualizados,
+                id: CUPON_ID,
+            });
             expect(doc).toHaveBeenCalledWith(db, COLECCION_CUPONES, CUPON_ID);
             expect(updateDoc).toHaveBeenCalledWith(docRef, datosActualizados);
-            expect(result).toEqual({ ...datosActualizados, id: CUPON_ID });
         });
     });
 

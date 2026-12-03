@@ -6,31 +6,21 @@ import { Item } from "../../../componentes/Item/Item";
 import {CartProvider} from "../../../context/CartProvider";
 
 // Mocking the useCart hook
-const mockAddToCart = vi.fn();
-const mockGetCantidadActual = vi.fn();
 vi.mock('../../../context/useCart', () => ({
     useCart: () => ({
-        addToCart: mockAddToCart,
-        getCantidadActual: mockGetCantidadActual
+        addToCart: vi.fn(),
+        getCantidadActual: vi.fn(),
     }),
 }));
 
 // Mocking window.alert to avoid testing errors
 window.alert = vi.fn();
 
-const defaultProps = {
-    id: 1,
-    nombre: 'Producto Test',
-    precio: 100,
-    stock: 5,
-    imagen: 'imagen.jpg',
-};
-
-const renderItem = (props = {}) => {
+const renderItem = () => {
     return render(
         <MemoryRouter>
             <CartProvider>
-                <Item {...defaultProps} {...props} />
+                <Item id={1} nombre="Producto Test" precio={100} stock={5} imagen="imagen.jpg" />
             </CartProvider>
         </MemoryRouter>
     );
@@ -56,8 +46,7 @@ describe('Item', () => {
     it('should increment quantity when +1 button is clicked', () => {
         renderItem();
 
-        const incrementButton = screen.getByText('+1');
-        fireEvent.click(incrementButton);
+        fireEvent.click(screen.getByText('+1'));
 
         expect(screen.getByText('Agregar 1 al Carrito')).toBeDefined();
     });
@@ -65,8 +54,7 @@ describe('Item', () => {
     it('should toggle favorite status when clicked', () => {
         renderItem();
 
-        const favoritoSpan = screen.getByText('☆');
-        fireEvent.click(favoritoSpan);
+        fireEvent.click(screen.getByText('☆'));
 
         expect(screen.getByText('⭐')).toBeDefined();
     });

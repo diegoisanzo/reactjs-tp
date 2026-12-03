@@ -15,9 +15,7 @@ describe('equipoServices', () => {
         const mockEquipo = [{ id: '1', nombre: 'Ana', rol: 'Desarrolladora' }];
         leerColeccion.mockResolvedValue(mockEquipo);
 
-        const result = await readEquipo();
-
+        expect(await readEquipo()).toEqual(mockEquipo);
         expect(leerColeccion).toHaveBeenCalledWith('Equipo');
-        expect(result).toEqual(mockEquipo);
     });
 });
