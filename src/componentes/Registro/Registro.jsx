@@ -6,12 +6,15 @@ export function Registro() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
     const {signup} = useAuth();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (loading) return;
         setError(null); // Reseteamos cualquier error previo
+        setLoading(true);
         try {
             // Intentamos crear el nuevo usuario en Firebase
             await signup(email, password);
@@ -38,6 +41,8 @@ export function Registro() {
                 setError('Ocurrió un error al registrar el usuario. Verifique los datos e intente nuevamente.');
                 console.error("Error en el registro:", error.message);
             }
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -67,7 +72,9 @@ export function Registro() {
                     />
                 </div>
                 {error && <p>{error}</p>}
-                <button type="submit">Registrarse</button>
+                <button type="submit" disabled={loading}>
+                    {loading ? 'Registrando...' : 'Registrarse'}
+                </button>
             </form>
         </div>
     );
