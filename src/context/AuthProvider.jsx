@@ -53,7 +53,7 @@ export function AuthProvider({children}) {
         });
         // Limpiamos el observador al desmontar
         return () => unsubscribe();
-    }, [auth, db]); // Agregamos 'auth' como dependencia
+    }, []);
     // Crear el objeto 'value' con TODAS las funciones definidas
     const value = {
         user,
