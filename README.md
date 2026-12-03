@@ -4,6 +4,7 @@
 - Built with:
   - Vite
   - Firebase
+  - React-Toastify
 
 Developed for Talento Tech.
 
