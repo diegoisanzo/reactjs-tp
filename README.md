@@ -26,6 +26,7 @@ Developed for Talento Tech.
    ```
 
    - `VITE_IMGBB_API_KEY`: API key from [ImgBB](https://api.imgbb.com/) used to upload product images.
+   - `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`: Web app configuration from your [Firebase](https://console.firebase.google.com/) project.
 
 3. Start the development server:
 
