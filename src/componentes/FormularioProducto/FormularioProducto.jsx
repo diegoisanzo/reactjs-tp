@@ -37,6 +37,7 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                     name="precio" // Atributo clave
                     value={datosForm.precio}
                     onChange={manejarCambio}
+                    required
                 />
             </div>
             <div>
