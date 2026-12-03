@@ -13,9 +13,6 @@ vi.mock('../../../context/useCart', () => ({
     }),
 }));
 
-// Mocking window.alert to avoid testing errors
-window.alert = vi.fn();
-
 const renderItem = () => {
     return render(
         <MemoryRouter>

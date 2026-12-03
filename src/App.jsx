@@ -1,4 +1,5 @@
 import {Route, Routes} from "react-router-dom";
+import {ToastContainer} from "react-toastify";
 import './bootstrap.min.css';
 import './App.css'
 import {Cart} from "./componentes/Cart/Cart";
@@ -25,6 +26,11 @@ export function App() {
 
   return (
       <div className="container">
+          <ToastContainer
+              position="top-right"
+              autoClose={5000}
+              theme="colored"
+          />
           <Routes>{/*envuelve a las demás para mostrar Header y Footer siempre */}
               <Route element={<Layout/>}>
                   <Route path="/" element={<Inicio/>} />

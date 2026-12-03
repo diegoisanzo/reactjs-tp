@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
+import {toast} from 'react-toastify';
 import {
     readProductos,
     crearProducto,
@@ -86,7 +87,7 @@ export function Gestion() {
             if (productoAEditar?.id === id) {
                 cancelarEdicion();
             }
-            alert("Producto eliminado.");
+            toast.info("Producto eliminado.");
         }
     };
 
@@ -99,11 +100,11 @@ export function Gestion() {
 
         // TODO: más validaciones ?
         if (nombre.length < 3) {
-            alert("Por favor, ingrese un nombre de al menos 3 caracteres.");
+            toast.warning("Por favor, ingrese un nombre de al menos 3 caracteres.");
             return;
         }
         if (Number.isNaN(precio) || precio <= 0) {
-            alert("Por favor, asegúrese de que el precio sea mayor a cero.");
+            toast.warning("Por favor, asegúrese de que el precio sea mayor a cero.");
             return;
         }
 
@@ -111,7 +112,7 @@ export function Gestion() {
         let urlImagen = datosForm.imagen;
         // Validamos que el usuario haya seleccionado una imagen si el producto no tiene una
         if (!imagenFile && !urlImagen) {
-            alert("Por favor, selecciona una imagen para el producto.");
+            toast.warning("Por favor, selecciona una imagen para el producto.");
             return;
         }
         if (imagenFile) {
@@ -119,7 +120,7 @@ export function Gestion() {
             const apiKey = import.meta.env.VITE_IMGBB_API_KEY;
             if (!apiKey) {
                 console.error("Falta configurar VITE_IMGBB_API_KEY en el archivo .env.");
-                alert("Falta configurar la API key de Imgbb.");
+                toast.error("Falta configurar la API key de Imgbb.");
                 return;
             }
             const formData = new FormData();
@@ -140,7 +141,7 @@ export function Gestion() {
                 }
             } catch (error) {
                 console.error("Error en el proceso de envío:", error);
-                alert("Hubo un error al subir la imagen. Por favor, intentá de nuevo.");
+                toast.error("Hubo un error al subir la imagen. Por favor, intentá de nuevo.");
                 return;
             } finally {
                 setLoadingImgBB(false);
@@ -160,17 +161,17 @@ export function Gestion() {
                 // update
                 const productoActualizado = await actualizarProducto(productoAEditar.id, productoFinal);
                 setProductos(productos.map(prod => prod.id === productoAEditar.id ? productoActualizado : prod));
-                alert("Producto actualizado con éxito.");
+                toast.success("Producto actualizado con éxito.");
             } else {
                 // create
                 const productoCreado = await crearProducto(productoFinal);
                 setProductos([...productos, productoCreado]);
-                alert("Producto guardado con éxito.");
+                toast.success("Producto guardado con éxito.");
             }
             cancelarEdicion();
         } catch (error) {
             const operacion = productoAEditar ? "edición" : "creación";
-            alert(`Error al intentar persistir la ${operacion} del producto.`);
+            toast.error(`Error al intentar persistir la ${operacion} del producto.`);
             console.error("Error:", error);
         }
     };

@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {Link, Navigate, useNavigate} from 'react-router-dom';
+import {toast} from 'react-toastify';
 import {useAuth} from "../../context/useAuth";
 
 export function Login() {
@@ -18,14 +19,14 @@ export function Login() {
             .then((userCredential) => {
                 const user = userCredential.user;
                 console.log("Usuario logueado:", user);
-                alert("¡Inicio de sesión exitoso!");
+                toast.success("¡Inicio de sesión exitoso!");
                 navigate('/'); //
             })
             .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
                 console.error("Error en el login:", errorCode, errorMessage);
-                alert("Login Error: " + errorMessage);
+                toast.error("Login Error: " + errorMessage);
             });
     };
     return (

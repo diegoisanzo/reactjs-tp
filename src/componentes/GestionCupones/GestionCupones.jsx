@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import {
     readCupones,
     crearCupon,
@@ -53,7 +54,7 @@ export function GestionCupones() {
             if (cuponAEditar?.id === id) {
                 cancelarEdicion();
             }
-            alert('Cupón eliminado.');
+            toast.info('Cupón eliminado.');
         } catch (error) {
             console.error('Error al eliminar cupón:', error);
         }
@@ -66,11 +67,11 @@ export function GestionCupones() {
         const porcentaje = Number(datosForm.porcentaje);
 
         if (codigo.length < 3) {
-            alert('Por favor, ingrese un código de al menos 3 caracteres.');
+            toast.warning('Por favor, ingrese un código de al menos 3 caracteres.');
             return;
         }
         if (Number.isNaN(porcentaje) || porcentaje < 1 || porcentaje > 99) {
-            alert('Por favor, ingrese un porcentaje de descuento entre 1 y 99.');
+            toast.warning('Por favor, ingrese un porcentaje de descuento entre 1 y 99.');
             return;
         }
 
@@ -87,16 +88,16 @@ export function GestionCupones() {
                         cupon.id === cuponAEditar.id ? cuponActualizado : cupon
                     )
                 );
-                alert('Cupón actualizado con éxito.');
+                toast.success('Cupón actualizado con éxito.');
             } else {
                 const cuponCreado = await crearCupon(cuponFinal);
                 setCupones((prev) => [...prev, cuponCreado]);
-                alert('Cupón guardado con éxito.');
+                toast.success('Cupón guardado con éxito.');
             }
             cancelarEdicion();
         } catch (error) {
             console.error('Error al guardar cupón:', error);
-            alert('Ocurrió un error al guardar el cupón. Intente nuevamente.');
+            toast.error('Ocurrió un error al guardar el cupón. Intente nuevamente.');
         }
     };
 

@@ -1,5 +1,6 @@
 import {useState} from "react";
 import {Link} from "react-router-dom";
+import {toast} from "react-toastify";
 import {useCart} from "../../context/useCart";
 import {buscarCuponPorCodigo} from "../../services/cuponServices";
 import {formatearMonto} from "../../utils/formatearMonto";
@@ -122,7 +123,7 @@ export function Cart() {
             <button onClick={clearCart}>Vaciar Carrito</button>
             <Link to="/"
                   onClick={() => {
-                        alert("Gracias por comprar");
+                        toast.success("Gracias por comprar");
                         clearCart();
                       }
                   }

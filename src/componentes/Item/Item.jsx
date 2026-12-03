@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import {Link} from "react-router-dom";
+import {toast} from "react-toastify";
 import {useCart} from "../../context/useCart";
 import {formatearMonto} from "../../utils/formatearMonto";
 import styles from './Item.module.css'
@@ -29,10 +30,10 @@ export function Item({id, nombre, precio, stock, imagen}) {
             const producto = {id, nombre, precio, stock, imagen};
 
             if (addToCart(producto, cantidad)) {
-                alert(`¡Agregaste ${cantidad} ${unidadTexto} de '${nombre}' al changuito!`);
+                toast.info(`¡Agregaste ${cantidad} ${unidadTexto} de '${nombre}' al changuito!`);
                 setCantidad(0);
             } else {
-                alert(`No hay suficiente stock disponible de '${nombre}'.`);
+                toast.warning(`No hay suficiente stock disponible de '${nombre}'.`);
             }
         }
     };

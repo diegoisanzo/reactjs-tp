@@ -7,6 +7,16 @@ const mockReadCupones = vi.fn();
 const mockCrearCupon = vi.fn();
 const mockActualizarCupon = vi.fn();
 const mockEliminarCupon = vi.fn();
+const mockToastError = vi.fn();
+
+vi.mock('react-toastify', () => ({
+    toast: {
+        error: (...args) => mockToastError(...args),
+        success: vi.fn(),
+        info: vi.fn(),
+        warning: vi.fn(),
+    },
+}));
 
 vi.mock('../../../services/cuponServices', () => ({
     readCupones: (...args) => mockReadCupones(...args),
@@ -16,22 +26,19 @@ vi.mock('../../../services/cuponServices', () => ({
 }));
 
 describe('GestionCupones', () => {
-    let alertSpy;
     let consoleErrorSpy;
 
     beforeEach(() => {
         cleanup();
         vi.clearAllMocks();
-        alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
         consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     });
 
     afterEach(() => {
-        alertSpy.mockRestore();
         consoleErrorSpy.mockRestore();
     });
 
-    it('should alert the user when creating a coupon fails', async () => {
+    it('should show an error toast when creating a coupon fails', async () => {
         mockReadCupones.mockResolvedValueOnce([]);
         mockCrearCupon.mockRejectedValueOnce(new Error('Firestore error'));
 
@@ -46,14 +53,14 @@ describe('GestionCupones', () => {
         fireEvent.click(screen.getByRole('button', { name: /Guardar Nuevo Cupón/i }));
 
         await waitFor(() => {
-            expect(alertSpy).toHaveBeenCalledWith(
+            expect(mockToastError).toHaveBeenCalledWith(
                 'Ocurrió un error al guardar el cupón. Intente nuevamente.'
             );
         });
         expect(screen.getByLabelText(/Código del cupón/i).value).toBe('DESC10');
     });
 
-    it('should alert the user when updating a coupon fails', async () => {
+    it('should show an error toast when updating a coupon fails', async () => {
         mockReadCupones.mockResolvedValueOnce([
             { id: 'c1', codigo: 'PROMO20', porcentaje: 20 },
         ]);
@@ -72,7 +79,7 @@ describe('GestionCupones', () => {
         fireEvent.click(screen.getByRole('button', { name: /Actualizar Cupón/i }));
 
         await waitFor(() => {
-            expect(alertSpy).toHaveBeenCalledWith(
+            expect(mockToastError).toHaveBeenCalledWith(
                 'Ocurrió un error al guardar el cupón. Intente nuevamente.'
             );
         });
