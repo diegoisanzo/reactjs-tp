@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     actualizarDocumento,
+    buscarDocumentoPorCampo,
     crearDocumento,
     eliminarDocumento,
     leerColeccion,
@@ -15,6 +16,7 @@ import {
 
 vi.mock('../../services/FirestoreServiceUtils', () => ({
     leerColeccion: vi.fn(),
+    buscarDocumentoPorCampo: vi.fn(),
     crearDocumento: vi.fn(),
     actualizarDocumento: vi.fn(),
     eliminarDocumento: vi.fn(),
@@ -66,21 +68,22 @@ describe('cuponServices', () => {
         expect(eliminarDocumento).toHaveBeenCalledWith(COLECCION, CUPON_ID);
     });
 
-    it('should find a cupon by code ignoring case and whitespace', async () => {
-        leerColeccion.mockResolvedValue(CUPONES_MOCK);
+    it('should find a cupon by trimmed code using a filtered query', async () => {
+        buscarDocumentoPorCampo.mockResolvedValue(CUPON_DESC10);
 
-        expect(await buscarCuponPorCodigo('  desc10  ')).toEqual(CUPON_DESC10);
-        expect(leerColeccion).toHaveBeenCalledWith(COLECCION);
+        expect(await buscarCuponPorCodigo('  DESC10  ')).toEqual(CUPON_DESC10);
+        expect(buscarDocumentoPorCampo).toHaveBeenCalledWith(COLECCION, 'codigo', 'DESC10');
     });
 
     it('should return null when cupon code does not exist', async () => {
-        leerColeccion.mockResolvedValue(CUPONES_MOCK);
+        buscarDocumentoPorCampo.mockResolvedValue(null);
 
         expect(await buscarCuponPorCodigo('INEXISTENTE')).toBeNull();
+        expect(buscarDocumentoPorCampo).toHaveBeenCalledWith(COLECCION, 'codigo', 'INEXISTENTE');
     });
 
     it('should return null without querying when cupon code is empty', async () => {
         expect(await buscarCuponPorCodigo('   ')).toBeNull();
-        expect(leerColeccion).not.toHaveBeenCalled();
+        expect(buscarDocumentoPorCampo).not.toHaveBeenCalled();
     });
 });

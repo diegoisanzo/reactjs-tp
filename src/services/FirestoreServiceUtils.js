@@ -1,4 +1,15 @@
-import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, updateDoc } from 'firebase/firestore';
+import {
+    addDoc,
+    collection,
+    deleteDoc,
+    doc,
+    getDoc,
+    getDocs,
+    limit,
+    query,
+    updateDoc,
+    where,
+} from 'firebase/firestore';
 import { db } from '../firebase/config';
 
 export const leerColeccion = async (nombreColeccion) => {
@@ -18,6 +29,23 @@ export const leerDocumentoPorId = async (nombreColeccion, id) => {
     return {
         ...snapshot.data(),
         id: snapshot.id,
+    };
+};
+
+export const buscarDocumentoPorCampo = async (nombreColeccion, campo, valor) => {
+    const consulta = query(
+        collection(db, nombreColeccion),
+        where(campo, '==', valor),
+        limit(1)
+    );
+    const resp = await getDocs(consulta);
+    const [documento] = resp.docs;
+    if (!documento) {
+        return null;
+    }
+    return {
+        ...documento.data(),
+        id: documento.id,
     };
 };
 

@@ -1,8 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, updateDoc } from 'firebase/firestore';
+import {
+    addDoc,
+    collection,
+    deleteDoc,
+    doc,
+    getDoc,
+    getDocs,
+    limit,
+    query,
+    updateDoc,
+    where,
+} from 'firebase/firestore';
 import { db } from '../../firebase/config';
 import {
     actualizarDocumento,
+    buscarDocumentoPorCampo,
     crearDocumento,
     eliminarDocumento,
     leerColeccion,
@@ -16,7 +28,10 @@ vi.mock('firebase/firestore', () => ({
     doc: vi.fn(),
     getDoc: vi.fn(),
     getDocs: vi.fn(),
+    limit: vi.fn(),
+    query: vi.fn(),
     updateDoc: vi.fn(),
+    where: vi.fn(),
 }));
 
 vi.mock('../../firebase/config', () => ({
@@ -95,6 +110,40 @@ describe('FirestoreServiceUtils', () => {
             expect(await leerDocumentoPorId(COLECCION_PRODUCTOS, 'inexistente')).toBeNull();
             expect(doc).toHaveBeenCalledWith(db, COLECCION_PRODUCTOS, 'inexistente');
             expect(getDoc).toHaveBeenCalledWith(docRef);
+        });
+    });
+
+    describe('buscarDocumentoPorCampo', () => {
+        it('should return the first matching document with its id', async () => {
+            const colRef = mockCollectionRef(COLECCION_CUPONES);
+            const whereConstraint = { type: 'where', field: 'codigo', value: 'DESC10' };
+            const limitConstraint = { type: 'limit', count: 1 };
+            const queryRef = { colRef, whereConstraint, limitConstraint };
+            where.mockReturnValue(whereConstraint);
+            limit.mockReturnValue(limitConstraint);
+            query.mockReturnValue(queryRef);
+            getDocs.mockResolvedValue({
+                docs: [{ id: CUPON_ID, data: () => ({ codigo: 'DESC10', porcentaje: 10 }) }],
+            });
+
+            expect(await buscarDocumentoPorCampo(COLECCION_CUPONES, 'codigo', 'DESC10')).toEqual({
+                id: CUPON_ID,
+                codigo: 'DESC10',
+                porcentaje: 10,
+            });
+            expect(collection).toHaveBeenCalledWith(db, COLECCION_CUPONES);
+            expect(where).toHaveBeenCalledWith('codigo', '==', 'DESC10');
+            expect(limit).toHaveBeenCalledWith(1);
+            expect(query).toHaveBeenCalledWith(colRef, whereConstraint, limitConstraint);
+            expect(getDocs).toHaveBeenCalledWith(queryRef);
+        });
+
+        it('should return null when no document matches', async () => {
+            mockCollectionRef(COLECCION_CUPONES);
+            query.mockReturnValue({ type: 'query' });
+            getDocs.mockResolvedValue({ docs: [] });
+
+            expect(await buscarDocumentoPorCampo(COLECCION_CUPONES, 'codigo', 'INEXISTENTE')).toBeNull();
         });
     });
 
