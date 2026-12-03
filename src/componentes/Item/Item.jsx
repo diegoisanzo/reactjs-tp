@@ -47,7 +47,7 @@ export function Item({id, nombre, precio, stock, imagen}) {
     };
 
     const decrementar = () => {
-        if (cantidad > 1) {
+        if (cantidad > 0) {
             setCantidad(cantidad - 1);
         }
     };

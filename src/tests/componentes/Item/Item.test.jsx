@@ -44,6 +44,17 @@ describe('Item', () => {
         expectTextoVisible('Agregar 1 al Carrito');
     });
 
+    it('should decrement quantity down to 0 and not below', () => {
+        renderItem();
+
+        fireEvent.click(screen.getByText('+1'));
+        fireEvent.click(screen.getByText('-1'));
+        expectTextoVisible('Agregar 0 al Carrito');
+
+        fireEvent.click(screen.getByText('-1'));
+        expectTextoVisible('Agregar 0 al Carrito');
+    });
+
     it('should toggle favorite status when clicked', () => {
         renderItem();
 
