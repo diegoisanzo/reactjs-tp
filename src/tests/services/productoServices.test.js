@@ -22,29 +22,31 @@ vi.mock('../../services/FirestoreServiceUtils', () => ({
     eliminarDocumento: vi.fn(),
 }));
 
+const COLECCION = 'Productos nacionales';
+const PRODUCTO_MOCK = { id: '1', nombre: 'Mate', precio: 5000 };
+
 describe('productoServices', () => {
     beforeEach(() => {
         vi.clearAllMocks();
     });
 
     it('should read all productos from the Productos nacionales collection', async () => {
-        const mockProductos = [{ id: '1', nombre: 'Mate', precio: 5000 }];
+        const mockProductos = [PRODUCTO_MOCK];
         leerColeccion.mockResolvedValue(mockProductos);
 
         const result = await readProductos();
 
-        expect(leerColeccion).toHaveBeenCalledWith('Productos nacionales');
+        expect(leerColeccion).toHaveBeenCalledWith(COLECCION);
         expect(result).toEqual(mockProductos);
     });
 
     it('should read a single producto by id', async () => {
-        const mockProducto = { id: '1', nombre: 'Mate', precio: 5000 };
-        leerDocumentoPorId.mockResolvedValue(mockProducto);
+        leerDocumentoPorId.mockResolvedValue(PRODUCTO_MOCK);
 
         const result = await readProductoPorId('1');
 
-        expect(leerDocumentoPorId).toHaveBeenCalledWith('Productos nacionales', '1');
-        expect(result).toEqual(mockProducto);
+        expect(leerDocumentoPorId).toHaveBeenCalledWith(COLECCION, '1');
+        expect(result).toEqual(PRODUCTO_MOCK);
     });
 
     it('should create a producto in the Productos nacionales collection', async () => {
@@ -54,7 +56,7 @@ describe('productoServices', () => {
 
         const result = await crearProducto(nuevoProducto);
 
-        expect(crearDocumento).toHaveBeenCalledWith('Productos nacionales', nuevoProducto);
+        expect(crearDocumento).toHaveBeenCalledWith(COLECCION, nuevoProducto);
         expect(result).toEqual(creado);
     });
 
@@ -66,7 +68,7 @@ describe('productoServices', () => {
         const result = await actualizarProducto('prod-2', datosActualizados);
 
         expect(actualizarDocumento).toHaveBeenCalledWith(
-            'Productos nacionales',
+            COLECCION,
             'prod-2',
             datosActualizados
         );
@@ -78,6 +80,6 @@ describe('productoServices', () => {
 
         await eliminarProducto('prod-2');
 
-        expect(eliminarDocumento).toHaveBeenCalledWith('Productos nacionales', 'prod-2');
+        expect(eliminarDocumento).toHaveBeenCalledWith(COLECCION, 'prod-2');
     });
 });

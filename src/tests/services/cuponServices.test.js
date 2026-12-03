@@ -20,40 +20,46 @@ vi.mock('../../services/FirestoreServiceUtils', () => ({
     eliminarDocumento: vi.fn(),
 }));
 
+const COLECCION = 'Cupones';
+const CUPON_DESC10 = { id: '1', codigo: 'DESC10', porcentaje: 10 };
+const CUPONES_MOCK = [
+    CUPON_DESC10,
+    { id: '2', codigo: 'PROMO25', porcentaje: 25 },
+];
+
 describe('cuponServices', () => {
     beforeEach(() => {
         vi.clearAllMocks();
     });
 
     it('should read all cupones from the Cupones collection', async () => {
-        const mockCupones = [{ id: '1', codigo: 'DESC10', descuento: 10 }];
-        leerColeccion.mockResolvedValue(mockCupones);
+        leerColeccion.mockResolvedValue(CUPONES_MOCK);
 
         const result = await readCupones();
 
-        expect(leerColeccion).toHaveBeenCalledWith('Cupones');
-        expect(result).toEqual(mockCupones);
+        expect(leerColeccion).toHaveBeenCalledWith(COLECCION);
+        expect(result).toEqual(CUPONES_MOCK);
     });
 
     it('should create a cupon in the Cupones collection', async () => {
-        const nuevoCupon = { codigo: 'DESC15', descuento: 15 };
+        const nuevoCupon = { codigo: 'DESC15', porcentaje: 15 };
         const creado = { ...nuevoCupon, id: 'cup-2' };
         crearDocumento.mockResolvedValue(creado);
 
         const result = await crearCupon(nuevoCupon);
 
-        expect(crearDocumento).toHaveBeenCalledWith('Cupones', nuevoCupon);
+        expect(crearDocumento).toHaveBeenCalledWith(COLECCION, nuevoCupon);
         expect(result).toEqual(creado);
     });
 
     it('should update a cupon by id', async () => {
-        const datosActualizados = { codigo: 'DESC20', descuento: 20 };
+        const datosActualizados = { codigo: 'DESC20', porcentaje: 20 };
         const actualizado = { ...datosActualizados, id: 'cup-2' };
         actualizarDocumento.mockResolvedValue(actualizado);
 
         const result = await actualizarCupon('cup-2', datosActualizados);
 
-        expect(actualizarDocumento).toHaveBeenCalledWith('Cupones', 'cup-2', datosActualizados);
+        expect(actualizarDocumento).toHaveBeenCalledWith(COLECCION, 'cup-2', datosActualizados);
         expect(result).toEqual(actualizado);
     });
 
@@ -62,24 +68,20 @@ describe('cuponServices', () => {
 
         await eliminarCupon('cup-2');
 
-        expect(eliminarDocumento).toHaveBeenCalledWith('Cupones', 'cup-2');
+        expect(eliminarDocumento).toHaveBeenCalledWith(COLECCION, 'cup-2');
     });
 
     it('should find a cupon by code ignoring case and whitespace', async () => {
-        const mockCupones = [
-            { id: '1', codigo: 'DESC10', porcentaje: 10 },
-            { id: '2', codigo: 'PROMO25', porcentaje: 25 },
-        ];
-        leerColeccion.mockResolvedValue(mockCupones);
+        leerColeccion.mockResolvedValue(CUPONES_MOCK);
 
         const result = await buscarCuponPorCodigo('  desc10  ');
 
-        expect(leerColeccion).toHaveBeenCalledWith('Cupones');
-        expect(result).toEqual(mockCupones[0]);
+        expect(leerColeccion).toHaveBeenCalledWith(COLECCION);
+        expect(result).toEqual(CUPON_DESC10);
     });
 
     it('should return null when cupon code does not exist', async () => {
-        leerColeccion.mockResolvedValue([{ id: '1', codigo: 'DESC10', porcentaje: 10 }]);
+        leerColeccion.mockResolvedValue(CUPONES_MOCK);
 
         const result = await buscarCuponPorCodigo('INEXISTENTE');
 

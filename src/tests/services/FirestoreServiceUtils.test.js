@@ -23,6 +23,18 @@ vi.mock('../../firebase/config', () => ({
     db: { name: 'mock-db' },
 }));
 
+const mockCollectionRef = (path) => {
+    const ref = { path };
+    collection.mockReturnValue(ref);
+    return ref;
+};
+
+const mockDocRef = (path) => {
+    const ref = { path };
+    doc.mockReturnValue(ref);
+    return ref;
+};
+
 describe('FirestoreServiceUtils', () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -30,8 +42,7 @@ describe('FirestoreServiceUtils', () => {
 
     describe('leerColeccion', () => {
         it('should return all documents with their ids', async () => {
-            const mockColRef = { path: 'Productos' };
-            collection.mockReturnValue(mockColRef);
+            const colRef = mockCollectionRef('Productos');
             getDocs.mockResolvedValue({
                 docs: [
                     { id: '1', data: () => ({ nombre: 'Mate', precio: 5000 }) },
@@ -42,7 +53,7 @@ describe('FirestoreServiceUtils', () => {
             const result = await leerColeccion('Productos');
 
             expect(collection).toHaveBeenCalledWith(db, 'Productos');
-            expect(getDocs).toHaveBeenCalledWith(mockColRef);
+            expect(getDocs).toHaveBeenCalledWith(colRef);
             expect(result).toEqual([
                 { id: '1', nombre: 'Mate', precio: 5000 },
                 { id: '2', nombre: 'Termo', precio: 15000 },
@@ -50,8 +61,7 @@ describe('FirestoreServiceUtils', () => {
         });
 
         it('should return an empty array when the collection has no documents', async () => {
-            const mockColRef = { path: 'Productos' };
-            collection.mockReturnValue(mockColRef);
+            mockCollectionRef('Productos');
             getDocs.mockResolvedValue({ docs: [] });
 
             const result = await leerColeccion('Productos');
@@ -62,8 +72,7 @@ describe('FirestoreServiceUtils', () => {
 
     describe('leerDocumentoPorId', () => {
         it('should return the document with its id when it exists', async () => {
-            const mockDocRef = { path: 'Productos/abc' };
-            doc.mockReturnValue(mockDocRef);
+            const docRef = mockDocRef('Productos/abc');
             getDoc.mockResolvedValue({
                 exists: () => true,
                 id: 'abc',
@@ -73,13 +82,12 @@ describe('FirestoreServiceUtils', () => {
             const result = await leerDocumentoPorId('Productos', 'abc');
 
             expect(doc).toHaveBeenCalledWith(db, 'Productos', 'abc');
-            expect(getDoc).toHaveBeenCalledWith(mockDocRef);
+            expect(getDoc).toHaveBeenCalledWith(docRef);
             expect(result).toEqual({ id: 'abc', nombre: 'Mate', precio: 5000 });
         });
 
         it('should return null when the document does not exist', async () => {
-            const mockDocRef = { path: 'Productos/inexistente' };
-            doc.mockReturnValue(mockDocRef);
+            const docRef = mockDocRef('Productos/inexistente');
             getDoc.mockResolvedValue({
                 exists: () => false,
             });
@@ -87,51 +95,48 @@ describe('FirestoreServiceUtils', () => {
             const result = await leerDocumentoPorId('Productos', 'inexistente');
 
             expect(doc).toHaveBeenCalledWith(db, 'Productos', 'inexistente');
-            expect(getDoc).toHaveBeenCalledWith(mockDocRef);
+            expect(getDoc).toHaveBeenCalledWith(docRef);
             expect(result).toBeNull();
         });
     });
 
     describe('crearDocumento', () => {
         it('should add the document and return the data with the generated id', async () => {
-            const mockColRef = { path: 'Cupones' };
+            const colRef = mockCollectionRef('Cupones');
             const nuevoCupon = { codigo: 'DESC10', descuento: 10 };
-            collection.mockReturnValue(mockColRef);
             addDoc.mockResolvedValue({ id: 'nuevo-id' });
 
             const result = await crearDocumento('Cupones', nuevoCupon);
 
             expect(collection).toHaveBeenCalledWith(db, 'Cupones');
-            expect(addDoc).toHaveBeenCalledWith(mockColRef, nuevoCupon);
+            expect(addDoc).toHaveBeenCalledWith(colRef, nuevoCupon);
             expect(result).toEqual({ codigo: 'DESC10', descuento: 10, id: 'nuevo-id' });
         });
     });
 
     describe('actualizarDocumento', () => {
         it('should update the document and return the updated data with its id', async () => {
-            const mockDocRef = { path: 'Cupones/cup-1' };
+            const docRef = mockDocRef('Cupones/cup-1');
             const datosActualizados = { codigo: 'DESC20', descuento: 20 };
-            doc.mockReturnValue(mockDocRef);
             updateDoc.mockResolvedValue(undefined);
 
             const result = await actualizarDocumento('Cupones', 'cup-1', datosActualizados);
 
             expect(doc).toHaveBeenCalledWith(db, 'Cupones', 'cup-1');
-            expect(updateDoc).toHaveBeenCalledWith(mockDocRef, datosActualizados);
+            expect(updateDoc).toHaveBeenCalledWith(docRef, datosActualizados);
             expect(result).toEqual({ codigo: 'DESC20', descuento: 20, id: 'cup-1' });
         });
     });
 
     describe('eliminarDocumento', () => {
         it('should delete the document by collection and id', async () => {
-            const mockDocRef = { path: 'Cupones/cup-1' };
-            doc.mockReturnValue(mockDocRef);
+            const docRef = mockDocRef('Cupones/cup-1');
             deleteDoc.mockResolvedValue(undefined);
 
             await eliminarDocumento('Cupones', 'cup-1');
 
             expect(doc).toHaveBeenCalledWith(db, 'Cupones', 'cup-1');
-            expect(deleteDoc).toHaveBeenCalledWith(mockDocRef);
+            expect(deleteDoc).toHaveBeenCalledWith(docRef);
         });
     });
 });
