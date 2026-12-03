@@ -2,7 +2,8 @@ import {describe, expect, it} from 'vitest';
 import {formatearMonto} from '../../utils/formatearMonto';
 
 // Intl separa el signo $ del número con un espacio no separable (U+00A0), no con un espacio común
-const pesos = (valor) => `$\u00A0${valor}`;
+const NBSP = '\u00A0';
+const pesos = (valor) => `$${NBSP}${valor}`;
 
 describe('formatearMonto', () => {
     it.each([
