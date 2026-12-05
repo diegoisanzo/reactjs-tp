@@ -56,3 +56,9 @@ Create a production build:
 ```bash
 npm run build
 ```
+
+To build the project, package the `dist/` output into `dist.zip`, and remove the temporary `dist/` folder (requires `zip`):
+
+```bash
+sh build-dist-dot-zip.sh
+```
