@@ -1,22 +1,13 @@
+import styles from './FormularioCupon.module.css';
+
 export function FormularioCupon({
     datosForm,
     manejarCambio,
     manejarEnvio,
     modoEdicion,
 }) {
-    const formStyle = {
-        display: 'flex',
-        flexDirection: 'column',
-        maxWidth: '24rem',
-        margin: '3rem auto',
-        padding: '1.5rem',
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        gap: '16px',
-    };
-
     return (
-        <form style={formStyle} onSubmit={manejarEnvio}>
+        <form className={styles.formulario} onSubmit={manejarEnvio}>
             <h3>{!modoEdicion ? 'Agregar Nuevo' : 'Editar'} Cupón</h3>
             <div>
                 <label htmlFor="cupon-codigo">Código del cupón:</label>

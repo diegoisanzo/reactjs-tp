@@ -1,19 +1,10 @@
-export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, inputImagenRef, modoEdicion, loading }) {
-    const formStyle = {
-        display: 'flex',
-        flexDirection: 'column',
-        maxWidth: '24rem',
-        margin: '3rem auto',
-        padding: '1.5rem',
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        gap: '16px'
-    };
+import styles from './FormularioProducto.module.css';
 
+export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, manejarCambioImagen, inputImagenRef, modoEdicion, loading }) {
     const laImagenSeEstaCargando = loading === true;
 
     return (
-        <form style={formStyle} onSubmit={manejarEnvio}>
+        <form className={styles.formulario} onSubmit={manejarEnvio}>
             <h3>{!modoEdicion ? 'Agregar Nuevo' : 'Editar'} Producto</h3>
             <div>
                 <label>Nombre del Producto:</label>
@@ -64,7 +55,7 @@ export function FormularioProducto({ datosForm, manejarCambio, manejarEnvio, man
                     <div>
                         <p>Imagen actual:</p>
                         <img src={datosForm.urlImagen ? datosForm.urlImagen : datosForm.imagen} alt="Vista previa"
-                             style={{ width: '100px' }} />
+                             className={styles.vistaPrevia} />
                     </div>
                 )}
             </div>

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import styles from './ConfirmModal.module.css';
 
 export function ConfirmModal({
     abierto,
@@ -24,11 +25,10 @@ export function ConfirmModal({
 
     return (
         <div
-            className="modal d-block"
+            className={`modal d-block ${styles.backdrop}`}
             tabIndex="-1"
             role="dialog"
             aria-modal="true"
-            style={{ backgroundColor: 'rgba(0, 0, 0, 0.5)' }}
         >
             <div className="modal-dialog modal-dialog-centered">
                 <div className="modal-content">

@@ -21,7 +21,7 @@ export function ProductosNacionales() {
     return (
         <div>
             <h1>Productos Nacionales</h1>
-            <div className="lista-productos">
+            <div>
                 {/* 5. Mapeamos el estado `productos` para renderizar cada uno */}
                 {productos.map((prod) => (
                     <ProductoNacional key={prod.id} producto={prod} />

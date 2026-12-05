@@ -139,17 +139,15 @@ export function GestionCupones() {
                         "{cupon.codigo}" - {formatearPorcentaje(cupon.porcentaje)}
                         <button
                             type="button"
-                            className="btn btn-primary"
+                            className="btn btn-primary ms-2"
                             onClick={() => handleEdit(cupon)}
-                            style={{ marginLeft: '10px' }}
                         >
                             Editar ✏️
                         </button>
                         <button
                             type="button"
-                            className="btn btn-primary"
+                            className="btn btn-primary ms-2"
                             onClick={() => handleDelete(cupon.id)}
-                            style={{ marginLeft: '10px' }}
                         >
                             Eliminar ❌️
                         </button>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { readProductoPorId } from '../../../services/productoServices';
 import { formatearMonto } from '../../../utils/formatearMonto';
+import styles from './ProductoDetalle.module.css';
 
 export function ProductoDetalle() {
     const { id } = useParams();
@@ -43,7 +44,7 @@ export function ProductoDetalle() {
     return (
         <div>
             <h2>Detalle del Producto: {producto.nombre}</h2>
-            <img src={producto.imagen} alt={producto.nombre} style={{maxWidth: '400px'}}/>
+            <img className={`img-fluid ${styles.imagen}`} src={producto.imagen} alt={producto.nombre} />
             <h3>{formatearMonto(producto.precio)}</h3>
             <p>{producto.descripcion}</p>
 

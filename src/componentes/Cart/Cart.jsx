@@ -73,7 +73,7 @@ export function Cart() {
         <div>
             <h1>Carrito de Compras</h1>
             {cart.map(item => (
-                <div key={item.id} className="cart-item">
+                <div key={item.id} className="border rounded p-3 mb-3">
                     <h4>{item.nombre}</h4>
                     <p>Cantidad: {item.quantity}</p>
                     <p>Precio unitario: {formatearMonto(item.precio)}</p>
@@ -127,7 +127,7 @@ export function Cart() {
                         clearCart();
                       }
                   }
-                  className="btn-finalizar">
+                  className="btn btn-primary ms-2">
                 Finalizar Compra
             </Link>
         </div>

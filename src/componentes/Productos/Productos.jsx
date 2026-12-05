@@ -36,7 +36,7 @@ export function Productos({ mensaje }) {
             <ul className={styles.productosDetalle}>
                 {productos.map((producto) => (
                     <Link key={producto.id} to={`/producto/${producto.id}`}>
-                        <div className={styles.producto}>
+                        <div>
                             <h2>{producto.nombre}</h2>
                             <img src={producto.imagen} alt={producto.nombre} width="150"/>
                             <p>Precio**: {formatearMonto(producto.precio)}</p>

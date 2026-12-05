@@ -6,8 +6,7 @@ import {formatearMonto} from "../../utils/formatearMonto";
 import styles from './Item.module.css'
 
 function Favorito({esFavorito, onclick}) {
-    return <span className="badge" onClick={onclick}
-                 style={{fontSize: '24px', cursor: 'pointer'}}
+    return <span className={`badge ${styles.favorito}`} onClick={onclick}
     > {esFavorito ? '⭐' : '☆'}
                 </span>;
 }
@@ -64,7 +63,7 @@ export function Item({id, nombre, precio, stock, imagen}) {
             {/* Cuando le boton detecta un clic (onClick), se ejecuta la función */}
             <div className={`${styles.cantidad} container`}>
                 <button className="btn btn-primary" onClick={incrementar}>+1</button>
-                <p className="lead" style={{ margin: '0 10px' }}>{cantidadActual} en 🛒</p>
+                <p className="lead mx-2 my-0">{cantidadActual} en 🛒</p>
                 <button className="btn btn-primary" onClick={decrementar}>-1</button>
             </div>
             <button className="btn btn-primary" onClick={manejarAgregarAlCarrito}>Agregar {cantidad} al Carrito</button>

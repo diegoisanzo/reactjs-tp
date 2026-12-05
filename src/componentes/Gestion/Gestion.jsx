@@ -228,10 +228,10 @@ export function Gestion() {
                     {productos.map((prod) => (
                         <li key={prod.id}>
                             {prod.nombre} - {formatearMonto(prod.precio)}
-                            <button className="btn btn-primary" onClick={() => handleEdit(prod)} style={{ marginLeft: '10px' }}>
+                            <button className="btn btn-primary ms-2" onClick={() => handleEdit(prod)}>
                                 Editar ✏️
                             </button>
-                            <button className="btn btn-primary" onClick={() => handleDelete(prod.id)} style={{ marginLeft: '10px' }}>
+                            <button className="btn btn-primary ms-2" onClick={() => handleDelete(prod.id)}>
                                 Eliminar ❌️
                             </button>
                         </li>
