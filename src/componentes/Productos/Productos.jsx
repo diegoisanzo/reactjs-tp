@@ -7,24 +7,24 @@ import styles from './Productos.module.css';
 export function Productos({ mensaje }) {
     const [productos, setProductos] = useState([]);
     const [error, setError] = useState(null);
-    const [cargando, setCargando] = useState(true);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const obtenerDestacados = async () => {
             try {
-                const productos = await readProductos();
-                const productosDestacados = productos.filter((producto) => producto.destacado);
+                const todosLosProductos = await readProductos();
+                const productosDestacados = todosLosProductos.filter((producto) => producto.destacado);
                 setProductos(productosDestacados);
-            } catch (err) {
-                setError(err.message);
+            } catch (error) {
+                setError(error.message);
             } finally {
-                setCargando(false);
+                setLoading(false);
             }
         };
 
         obtenerDestacados();
     }, []);
-    if (cargando) {
+    if (loading) {
         return <p>Cargando destacados, por favor espere...</p>;
     }
     if (error) {
