@@ -5,16 +5,16 @@ import {useCart} from "../../context/useCart";
 import {formatearMonto} from "../../utils/formatearMonto";
 import styles from './Item.module.css'
 
-function Favorito({esFavorito, onclick}) {
-    return <span className={`badge ${styles.favorito}`} onClick={onclick}
+function Favorito({esFavorito, onToggleFavorito}) {
+    return <span className={`badge ${styles.favorito}`} onClick={onToggleFavorito}
     > {esFavorito ? '⭐' : '☆'}
                 </span>;
 }
 
 export function Item({id, nombre, precio, stock, imagen}) {
-    const [esFavorito, setFavorito] = useState(false);
+    const [esFavorito, setEsFavorito] = useState(false);
     const marcarODesmarcarComoFavorito = () => {
-        setFavorito(!esFavorito);
+        setEsFavorito(!esFavorito);
     };
 
     // Lógica del Carrito
@@ -23,31 +23,31 @@ export function Item({id, nombre, precio, stock, imagen}) {
     const stockDisponible = stock - cantidadActual;
 
     const manejarAgregarAlCarrito = () => {
-        if (cantidad > 0) {
-            const unidadTexto = (cantidad === 1) ? 'unidad' : 'unidades';
+        if (cantidadSeleccionada > 0) {
+            const unidadTexto = (cantidadSeleccionada === 1) ? 'unidad' : 'unidades';
 
             const producto = {id, nombre, precio, stock, imagen};
 
-            if (addToCart(producto, cantidad)) {
-                toast.info(`¡Agregaste ${cantidad} ${unidadTexto} de '${nombre}' al changuito!`);
-                setCantidad(0);
+            if (addToCart(producto, cantidadSeleccionada)) {
+                toast.info(`¡Agregaste ${cantidadSeleccionada} ${unidadTexto} de '${nombre}' al changuito!`);
+                setCantidadSeleccionada(0);
             } else {
                 toast.warning(`No hay suficiente stock disponible de '${nombre}'.`);
             }
         }
     };
 
-    const [cantidad, setCantidad] = useState(0);
+    const [cantidadSeleccionada, setCantidadSeleccionada] = useState(0);
 
-    const incrementar = () => {
-        if (cantidad < stockDisponible) {
-            setCantidad(cantidad + 1);
+    const incrementarCantidadSeleccionada = () => {
+        if (cantidadSeleccionada < stockDisponible) {
+            setCantidadSeleccionada(cantidadSeleccionada + 1);
         }
     };
 
-    const decrementar = () => {
-        if (cantidad > 0) {
-            setCantidad(cantidad - 1);
+    const decrementarCantidadSeleccionada = () => {
+        if (cantidadSeleccionada > 0) {
+            setCantidadSeleccionada(cantidadSeleccionada - 1);
         }
     };
 
@@ -55,18 +55,18 @@ export function Item({id, nombre, precio, stock, imagen}) {
             <div className={styles.item}>
                 <h3 className="h3">
                     <Link to={`/producto/${id}`}>{nombre}</Link>
-                    <Favorito esFavorito={esFavorito} onclick={marcarODesmarcarComoFavorito}/>
+                    <Favorito esFavorito={esFavorito} onToggleFavorito={marcarODesmarcarComoFavorito}/>
                 </h3>
             <img className="img-fluid" src={imagen} alt={nombre} width="150"/>
             <p className="lead">Precio: {formatearMonto(precio)}</p>
             <p className="lead">Stock: {stock}</p>
             {/* Cuando le boton detecta un clic (onClick), se ejecuta la función */}
             <div className={`${styles.cantidad} container`}>
-                <button className="btn btn-primary" onClick={incrementar}>+1</button>
+                <button className="btn btn-primary" onClick={incrementarCantidadSeleccionada}>+1</button>
                 <p className="lead mx-2 my-0">{cantidadActual} en 🛒</p>
-                <button className="btn btn-primary" onClick={decrementar}>-1</button>
+                <button className="btn btn-primary" onClick={decrementarCantidadSeleccionada}>-1</button>
             </div>
-            <button className="btn btn-primary" onClick={manejarAgregarAlCarrito}>Agregar {cantidad} al Carrito</button>
+            <button className="btn btn-primary" onClick={manejarAgregarAlCarrito}>Agregar {cantidadSeleccionada} al Carrito</button>
         </div>
     );
 }
