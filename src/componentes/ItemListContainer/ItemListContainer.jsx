@@ -6,24 +6,24 @@ import styles from './ItemListContainer.module.css';
 export function ItemListContainer({ mensaje }) {
     const [productos, setProductos] = useState([]);
     const [error, setError] = useState(null);
-    const [cargando, setCargando] = useState(true);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const obtenerProductos = async () => {
             try {
-                const datos = await readProductos();
-                setProductos(datos);
-            } catch (err) {
-                setError(err.message);
+                const productosObtenidos = await readProductos();
+                setProductos(productosObtenidos);
+            } catch (error) {
+                setError(error.message);
             } finally {
-                setCargando(false);
+                setLoading(false);
             }
         };
 
         obtenerProductos();
     }, []);
 
-    if (cargando) {
+    if (loading) {
         return <p className="lead">Cargando productos, por favor espere...</p>;
     }
 
