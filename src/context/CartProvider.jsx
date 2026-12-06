@@ -58,9 +58,9 @@ export function CartProvider({ children }) {
         return cart.some(byItemProductId(productId));
     };
 
-    const getCartQuantity = () => cart.reduce((acc, item) => acc + item.quantity, 0);
+    const getCartQuantity = () => cart.reduce((totalQuantity, item) => totalQuantity + item.quantity, 0);
 
-    const getCartSubtotal = () => cart.reduce((acc, item) => acc + item.precio * item.quantity, 0);
+    const getCartSubtotal = () => cart.reduce((accumulatedSubtotal, item) => accumulatedSubtotal + item.precio * item.quantity, 0);
 
     const getCartDiscount = () => {
         if (!cupon) return 0;
