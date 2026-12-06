@@ -20,10 +20,10 @@ export function GestionCupones() {
     const [datosForm, setDatosForm] = useState(ESTADO_INICIAL_FORM);
     const [cuponAEditar, setCuponAEditar] = useState(null);
 
-    const manejarCambio = (e) => {
-        const { name, value } = e.target;
-        setDatosForm((prev) => ({
-            ...prev,
+    const manejarCambio = (evento) => {
+        const { name, value } = evento.target;
+        setDatosForm((prevDatosForm) => ({
+            ...prevDatosForm,
             [name]: value,
         }));
     };
@@ -36,8 +36,8 @@ export function GestionCupones() {
     useEffect(() => {
         const fetchCupones = async () => {
             try {
-                const datos = await readCupones();
-                setCupones(datos);
+                const cuponesObtenidos = await readCupones();
+                setCupones(cuponesObtenidos);
             } catch (error) {
                 console.error('Error al cargar cupones:', error);
             }
@@ -47,18 +47,18 @@ export function GestionCupones() {
 
     const [cuponAEliminar, setCuponAEliminar] = useState(null);
 
-    const handleDelete = (id) => {
-        setCuponAEliminar(id);
+    const handleDeleteCupon = (cuponId) => {
+        setCuponAEliminar(cuponId);
     };
 
     const confirmarEliminacion = async () => {
-        const id = cuponAEliminar;
+        const cuponId = cuponAEliminar;
         setCuponAEliminar(null);
 
         try {
-            await eliminarCupon(id);
-            setCupones((prev) => prev.filter((cupon) => cupon.id !== id));
-            if (cuponAEditar?.id === id) {
+            await eliminarCupon(cuponId);
+            setCupones((prevCupones) => prevCupones.filter((cupon) => cupon.id !== cuponId));
+            if (cuponAEditar?.id === cuponId) {
                 cancelarEdicion();
             }
             toast.info('Cupón eliminado.');
@@ -90,15 +90,15 @@ export function GestionCupones() {
         try {
             if (cuponAEditar) {
                 const cuponActualizado = await actualizarCupon(cuponAEditar.id, cuponFinal);
-                setCupones((prev) =>
-                    prev.map((cupon) =>
+                setCupones((prevCupones) =>
+                    prevCupones.map((cupon) =>
                         cupon.id === cuponAEditar.id ? cuponActualizado : cupon
                     )
                 );
                 toast.success('Cupón actualizado con éxito.');
             } else {
                 const cuponCreado = await crearCupon(cuponFinal);
-                setCupones((prev) => [...prev, cuponCreado]);
+                setCupones((prevCupones) => [...prevCupones, cuponCreado]);
                 toast.success('Cupón guardado con éxito.');
             }
             cancelarEdicion();
@@ -108,7 +108,7 @@ export function GestionCupones() {
         }
     };
 
-    const handleEdit = (cupon) => {
+    const handleEditCupon = (cupon) => {
         setCuponAEditar(cupon);
         setDatosForm({
             codigo: cupon.codigo ?? '',
@@ -140,14 +140,14 @@ export function GestionCupones() {
                         <button
                             type="button"
                             className="btn btn-primary ms-2"
-                            onClick={() => handleEdit(cupon)}
+                            onClick={() => handleEditCupon(cupon)}
                         >
                             Editar ✏️
                         </button>
                         <button
                             type="button"
                             className="btn btn-primary ms-2"
-                            onClick={() => handleDelete(cupon.id)}
+                            onClick={() => handleDeleteCupon(cupon.id)}
                         >
                             Eliminar ❌️
                         </button>
