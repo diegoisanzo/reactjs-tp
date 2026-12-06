@@ -25,8 +25,8 @@ export function Gestion() {
 
     const [datosForm, setDatosForm] = useState(ESTADO_INICIAL_FORM); //// by diego
 
-    const manejarCambio = (e) => {
-        const {name, value} = e.target;
+    const manejarCambio = (evento) => {
+        const {name, value} = evento.target;
         setDatosForm({
             ...datosForm,
             [name]: value
@@ -53,45 +53,45 @@ export function Gestion() {
     };
 
     useEffect(() => {
-        let activo = true;
+        let componenteMontado = true;
         const fetchProductos = async () => {
             setLoadingProductos(true);
             setErrorProductos(null);
             try {
-                const datos = await readProductos();
-                if (activo) {
-                    setProductos(datos);
+                const productosObtenidos = await readProductos();
+                if (componenteMontado) {
+                    setProductos(productosObtenidos);
                 }
             } catch (error) {
                 console.error("Error al cargar los productos:", error);
-                if (activo) {
+                if (componenteMontado) {
                     setErrorProductos("No se pudieron cargar los productos. Intentá nuevamente.");
                 }
             } finally {
-                if (activo) {
+                if (componenteMontado) {
                     setLoadingProductos(false);
                 }
             }
         };
         fetchProductos();
         return () => {
-            activo = false;
+            componenteMontado = false;
         };
     }, []);
 
 
     const [productoAEliminar, setProductoAEliminar] = useState(null);
 
-    const handleDelete = (id) => {
-        setProductoAEliminar(id);
+    const handleDeleteProducto = (productoId) => {
+        setProductoAEliminar(productoId);
     };
 
     const confirmarEliminacion = async () => {
-        const id = productoAEliminar;
+        const productoId = productoAEliminar;
         setProductoAEliminar(null);
-        await eliminarProducto(id); // Actualizamos el estado local para reflejar el cambio en la UI inmediatamente.
-        setProductos(productos.filter(prod => prod.id !== id));
-        if (productoAEditar?.id === id) {
+        await eliminarProducto(productoId); // Actualizamos el estado local para reflejar el cambio en la UI inmediatamente.
+        setProductos(productos.filter(producto => producto.id !== productoId));
+        if (productoAEditar?.id === productoId) {
             cancelarEdicion();
         }
         toast.info("Producto eliminado.");
@@ -134,14 +134,14 @@ export function Gestion() {
             try {
                 console.log("Subiendo imagen a Imgbb...");
                 setLoadingImgBB(true);
-                const response = await
+                const uploadResponse = await
                     fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
                         method: 'POST',
                         body: formData,
                     });
-                const data = await response.json();
-                if (data.success) {
-                    urlImagen = data.data.url; // Obtenemos la nueva URL
+                const uploadResult = await uploadResponse.json();
+                if (uploadResult.success) {
+                    urlImagen = uploadResult.data.url; // Obtenemos la nueva URL
                 } else {
                     throw new Error('La subida de la imagen falló.');
                 }
@@ -166,7 +166,7 @@ export function Gestion() {
             if (productoAEditar) {
                 // update
                 const productoActualizado = await actualizarProducto(productoAEditar.id, productoFinal);
-                setProductos(productos.map(prod => prod.id === productoAEditar.id ? productoActualizado : prod));
+                setProductos(productos.map(producto => producto.id === productoAEditar.id ? productoActualizado : producto));
                 toast.success("Producto actualizado con éxito.");
             } else {
                 // create
@@ -186,14 +186,14 @@ export function Gestion() {
 
     const [loadingImgBB, setLoadingImgBB] = useState(false);
 
-    const handleEdit = (prod) => {
-        setProductoAEditar(prod);
+    const handleEditProducto = (producto) => {
+        setProductoAEditar(producto);
         setDatosForm({
-            nombre: prod.nombre ?? "",
-            categoria: prod.categoria ?? "",
-            precio: prod.precio ?? 0,
-            stock: prod.stock ?? 0,
-            imagen: prod.imagen ?? ""
+            nombre: producto.nombre ?? "",
+            categoria: producto.categoria ?? "",
+            precio: producto.precio ?? 0,
+            stock: producto.stock ?? 0,
+            imagen: producto.imagen ?? ""
         });
         setImagenFile(null);
         if (inputImagenRef.current) {
@@ -225,13 +225,13 @@ export function Gestion() {
             {!loadingProductos && errorProductos && <p>{errorProductos}</p>}
             {!loadingProductos && !errorProductos && (
                 <ul>
-                    {productos.map((prod) => (
-                        <li key={prod.id}>
-                            {prod.nombre} - {formatearMonto(prod.precio)}
-                            <button className="btn btn-primary ms-2" onClick={() => handleEdit(prod)}>
+                    {productos.map((producto) => (
+                        <li key={producto.id}>
+                            {producto.nombre} - {formatearMonto(producto.precio)}
+                            <button className="btn btn-primary ms-2" onClick={() => handleEditProducto(producto)}>
                                 Editar ✏️
                             </button>
-                            <button className="btn btn-primary ms-2" onClick={() => handleDelete(prod.id)}>
+                            <button className="btn btn-primary ms-2" onClick={() => handleDeleteProducto(producto.id)}>
                                 Eliminar ❌️
                             </button>
                         </li>
