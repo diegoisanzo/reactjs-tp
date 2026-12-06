@@ -13,12 +13,12 @@ export function Login() {
         return <Navigate to="/" replace />;
     }
 
-    const handleLogin = (e) => {
-        e.preventDefault();
+    const handleLogin = (event) => {
+        event.preventDefault();
         login(email, password)
             .then((userCredential) => {
-                const user = userCredential.user;
-                console.log("Usuario logueado:", user);
+                const authenticatedUser = userCredential.user;
+                console.log("Usuario logueado:", authenticatedUser);
                 toast.success("¡Inicio de sesión exitoso!");
                 navigate('/'); //
             })
@@ -37,13 +37,13 @@ export function Login() {
                     type="email"
                     placeholder="Correo electrónico"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(event) => setEmail(event.target.value)}
                 />
                 <input
                     type="password"
                     placeholder="Contraseña"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(event) => setPassword(event.target.value)}
                 />
                 <button type="submit" className="btn btn-primary">Ingresar</button>
             </form>
