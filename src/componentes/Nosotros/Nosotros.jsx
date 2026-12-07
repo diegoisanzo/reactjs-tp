@@ -3,25 +3,25 @@ import { readEquipo } from '../../services/equipoServices';
 import styles from './Nosotros.module.css';
 
 export function Nosotros() {
-    const [nosotros, setNosotros] = useState([]);
+    const [integrantes, setIntegrantes] = useState([]);
     const [error, setError] = useState(null);
-    const [cargando, setCargando] = useState(true);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const obtenerEquipo = async () => {
             try {
-                const datos = await readEquipo();
-                setNosotros(datos);
-            } catch (err) {
-                setError(err.message);
+                const equipoObtenido = await readEquipo();
+                setIntegrantes(equipoObtenido);
+            } catch (error) {
+                setError(error.message);
             } finally {
-                setCargando(false);
+                setLoading(false);
             }
         };
 
         obtenerEquipo();
     }, []);
-    if (cargando) {
+    if (loading) {
         return <p className="lead">Cargando equipo...</p>;
     }
     if (error) {
@@ -31,7 +31,7 @@ export function Nosotros() {
         <div className="container">
             <h1 className="h1">Nosotros</h1>
             <ul className={styles.nosotros}>
-                {nosotros.map((integrante) => (
+                {integrantes.map((integrante) => (
                     <div key={integrante.id} className={styles.integrante}>
                         <h2 className="h2">{integrante.nombre}</h2>
                         <img className="img-fluid" src={integrante.foto} alt={integrante.nombre} width="150" />
