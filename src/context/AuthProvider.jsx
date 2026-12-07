@@ -31,9 +31,9 @@ export function AuthProvider({children}) {
             try {
                 if (currentUser) {
                     // Si hay un usuario, buscamos su rol en Firestore.
-                    const userDocRef = doc(db, "UsuariosRoles", currentUser.uid);
-                    const userDocSnap = await getDoc(userDocRef);
-                    if (userDocSnap.exists() && userDocSnap.data().rol ===
+                    const userRoleDocRef = doc(db, "UsuariosRoles", currentUser.uid);
+                    const userRoleDocSnapshot = await getDoc(userRoleDocRef);
+                    if (userRoleDocSnapshot.exists() && userRoleDocSnapshot.data().rol ===
                         'admin') {
                         // Si el documento existe y tiene rol de admin, lo asignamos.
                         setUser({...currentUser, rol: 'admin'});
