@@ -17,8 +17,8 @@ export function Login() {
         e.preventDefault();
         login(email, password)
             .then((userCredential) => {
-                const user = userCredential.user;
-                console.log("Usuario logueado:", user);
+                const authenticatedUser = userCredential.user;
+                console.log("Usuario logueado:", authenticatedUser);
                 toast.success("¡Inicio de sesión exitoso!");
                 navigate('/'); //
             })
