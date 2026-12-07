@@ -22,7 +22,7 @@ export function Cart() {
 
     const [codigoCupon, setCodigoCupon] = useState("");
     const [errorCupon, setErrorCupon] = useState(null);
-    const [buscandoCupon, setBuscandoCupon] = useState(false);
+    const [validandoCupon, setValidandoCupon] = useState(false);
 
     const handleAplicarCupon = async (e) => {
         e.preventDefault();
@@ -33,7 +33,7 @@ export function Cart() {
             return;
         }
 
-        setBuscandoCupon(true);
+        setValidandoCupon(true);
         try {
             const cuponEncontrado = await buscarCuponPorCodigo(codigoCupon);
             if (!cuponEncontrado) {
@@ -46,7 +46,7 @@ export function Cart() {
             console.error("Error al buscar cupón:", error);
             setErrorCupon("Ocurrió un error al validar el cupón. Intentá nuevamente.");
         } finally {
-            setBuscandoCupon(false);
+            setValidandoCupon(false);
         }
     };
 
@@ -72,13 +72,13 @@ export function Cart() {
     return (
         <div>
             <h1>Carrito de Compras</h1>
-            {cart.map(item => (
-                <div key={item.id} className="border rounded p-3 mb-3">
-                    <h4>{item.nombre}</h4>
-                    <p>Cantidad: {item.quantity}</p>
-                    <p>Precio unitario: {formatearMonto(item.precio)}</p>
-                    <p>Subtotal: {formatearMonto(item.precio * item.quantity)}</p>
-                    <button type="button" className="btn btn-primary" onClick={() => removeItem(item.id)}>
+            {cart.map(cartItem => (
+                <div key={cartItem.id} className="border rounded p-3 mb-3">
+                    <h4>{cartItem.nombre}</h4>
+                    <p>Cantidad: {cartItem.quantity}</p>
+                    <p>Precio unitario: {formatearMonto(cartItem.precio)}</p>
+                    <p>Subtotal: {formatearMonto(cartItem.precio * cartItem.quantity)}</p>
+                    <button type="button" className="btn btn-primary" onClick={() => removeItem(cartItem.id)}>
                         Eliminar ❌️
                     </button>
                 </div>
@@ -103,10 +103,10 @@ export function Cart() {
                             placeholder="Ej: DESC10"
                             value={codigoCupon}
                             onChange={(e) => setCodigoCupon(e.target.value)}
-                            disabled={buscandoCupon}
+                            disabled={validandoCupon}
                         />
-                        <button type="submit" className="btn btn-primary" disabled={buscandoCupon}>
-                            {buscandoCupon ? "Validando..." : "Aplicar cupón"}
+                        <button type="submit" className="btn btn-primary" disabled={validandoCupon}>
+                            {validandoCupon ? "Validando..." : "Aplicar cupón"}
                         </button>
                         {errorCupon && <p>{errorCupon}</p>}
                     </form>
