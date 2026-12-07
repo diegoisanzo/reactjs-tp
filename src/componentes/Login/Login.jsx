@@ -13,8 +13,8 @@ export function Login() {
         return <Navigate to="/" replace />;
     }
 
-    const handleLogin = (event) => {
-        event.preventDefault();
+    const handleLogin = (e) => {
+        e.preventDefault();
         login(email, password)
             .then((userCredential) => {
                 const authenticatedUser = userCredential.user;
@@ -37,13 +37,13 @@ export function Login() {
                     type="email"
                     placeholder="Correo electrónico"
                     value={email}
-                    onChange={(event) => setEmail(event.target.value)}
+                    onChange={(e) => setEmail(e.target.value)}
                 />
                 <input
                     type="password"
                     placeholder="Contraseña"
                     value={password}
-                    onChange={(event) => setPassword(event.target.value)}
+                    onChange={(e) => setPassword(e.target.value)}
                 />
                 <button type="submit" className="btn btn-primary">Ingresar</button>
             </form>
