@@ -8,8 +8,8 @@ export function ProductosNacionales() {
     useEffect(() => {
         const obtenerProductos = async () => {
             try {
-                const datos = await readProductos();
-                setProductos(datos);
+                const productosObtenidos = await readProductos();
+                setProductos(productosObtenidos);
             } catch (error) {
                 console.error('Error al cargar productos nacionales:', error);
             }
@@ -23,8 +23,8 @@ export function ProductosNacionales() {
             <h1>Productos Nacionales</h1>
             <div>
                 {/* 5. Mapeamos el estado `productos` para renderizar cada uno */}
-                {productos.map((prod) => (
-                    <ProductoNacional key={prod.id} producto={prod} />
+                {productos.map((producto) => (
+                    <ProductoNacional key={producto.id} producto={producto} />
                 ))}
             </div>
         </div>
