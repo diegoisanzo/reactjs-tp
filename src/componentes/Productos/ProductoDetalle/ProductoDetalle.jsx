@@ -5,7 +5,7 @@ import { formatearMonto } from '../../../utils/formatearMonto';
 import styles from './ProductoDetalle.module.css';
 
 export function ProductoDetalle() {
-    const { id } = useParams();
+    const { id: productoId } = useParams();
     const [producto, setProducto] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -15,10 +15,10 @@ export function ProductoDetalle() {
             setLoading(true);
             setError(null);
             try {
-                const encontrado = await readProductoPorId(id);
-                setProducto(encontrado);
-            } catch (err) {
-                console.error('Error al cargar el producto:', err);
+                const productoEncontrado = await readProductoPorId(productoId);
+                setProducto(productoEncontrado);
+            } catch (error) {
+                console.error('Error al cargar el producto:', error);
                 setError('No se pudo cargar el detalle del producto.');
                 setProducto(null);
             } finally {
@@ -27,7 +27,7 @@ export function ProductoDetalle() {
         };
 
         obtenerProducto();
-    }, [id]);
+    }, [productoId]);
 
     if (loading) {
         return <h2>Cargando detalle del producto...</h2>;
