@@ -24,8 +24,8 @@ export function Cart() {
     const [errorCupon, setErrorCupon] = useState(null);
     const [validandoCupon, setValidandoCupon] = useState(false);
 
-    const handleAplicarCupon = async (evento) => {
-        evento.preventDefault();
+    const handleAplicarCupon = async (e) => {
+        e.preventDefault();
         setErrorCupon(null);
 
         if (!codigoCupon.trim()) {
@@ -102,7 +102,7 @@ export function Cart() {
                             type="text"
                             placeholder="Ej: DESC10"
                             value={codigoCupon}
-                            onChange={(evento) => setCodigoCupon(evento.target.value)}
+                            onChange={(e) => setCodigoCupon(e.target.value)}
                             disabled={validandoCupon}
                         />
                         <button type="submit" className="btn btn-primary" disabled={validandoCupon}>
