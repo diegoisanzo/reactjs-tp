@@ -20,8 +20,8 @@ export function GestionCupones() {
     const [datosForm, setDatosForm] = useState(ESTADO_INICIAL_FORM);
     const [cuponAEditar, setCuponAEditar] = useState(null);
 
-    const manejarCambio = (evento) => {
-        const { name, value } = evento.target;
+    const manejarCambio = (e) => {
+        const { name, value } = e.target;
         setDatosForm((prevDatosForm) => ({
             ...prevDatosForm,
             [name]: value,
@@ -67,8 +67,8 @@ export function GestionCupones() {
         }
     };
 
-    const manejarEnvio = async (evento) => {
-        evento.preventDefault();
+    const manejarEnvio = async (e) => {
+        e.preventDefault();
 
         const codigo = datosForm.codigo.trim();
         const porcentaje = Number(datosForm.porcentaje);
