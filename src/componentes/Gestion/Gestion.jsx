@@ -25,8 +25,8 @@ export function Gestion() {
 
     const [datosForm, setDatosForm] = useState(ESTADO_INICIAL_FORM); //// by diego
 
-    const manejarCambio = (evento) => {
-        const {name, value} = evento.target;
+    const manejarCambio = (e) => {
+        const {name, value} = e.target;
         setDatosForm({
             ...datosForm,
             [name]: value
@@ -38,8 +38,8 @@ export function Gestion() {
     const inputImagenRef = useRef(null);
 
     // 2. Nueva función para manejar el cambio del input de tipo "file"
-    const manejarCambioImagen = (evento) => {
-        setImagenFile(evento.target.files[0]);
+    const manejarCambioImagen = (e) => {
+        setImagenFile(e.target.files[0]);
     };
 
     const [productoAEditar, setProductoAEditar] = useState(null);
@@ -97,8 +97,8 @@ export function Gestion() {
         toast.info("Producto eliminado.");
     };
 
-    const manejarEnvio = async (evento) => {
-        evento.preventDefault();
+    const manejarEnvio = async (e) => {
+        e.preventDefault();
 
         const nombre = datosForm.nombre.trim();
         const precio = Number(datosForm.precio);
